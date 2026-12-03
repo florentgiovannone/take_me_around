@@ -12,6 +12,7 @@ export type HoaHakananaiLocale =
   | "pt"
   | "tr"
   | "it"
+  | "cy"
 
 export type HoaHakananaiCopy = {
   title: string

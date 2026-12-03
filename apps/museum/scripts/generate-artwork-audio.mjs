@@ -56,9 +56,10 @@ const LOCALES = [
     voiceId:
       process.env[entry.envVoiceKey] ??
       entry.voiceId ??
-      (entry.locale === "tr" ? process.env.ELEVENLABS_VOICE_ID : undefined),
+      (entry.locale === "tr" || entry.locale === "cy" ? process.env.ELEVENLABS_VOICE_ID : undefined),
     voiceLabel: entry.label,
     languageCode: entry.languageCode,
+    modelId: entry.modelId,
   })),
 ]
 
@@ -74,7 +75,7 @@ function parseLocaleCopy(filePath) {
   return JSON.parse(match[1])
 }
 
-async function synthesize({ locale, speechText, voiceId, languageCode }) {
+async function synthesize({ locale, speechText, voiceId, languageCode, localeModelId }) {
   const response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
     method: "POST",
     headers: {
@@ -84,7 +85,7 @@ async function synthesize({ locale, speechText, voiceId, languageCode }) {
     },
     body: JSON.stringify({
       text: speechText,
-      model_id: modelId,
+      model_id: localeModelId ?? modelId,
       language_code: languageCode,
       apply_text_normalization: "auto",
     }),
@@ -161,6 +162,7 @@ for (const target of targets) {
       speechText,
       voiceId: target.voiceId,
       languageCode: target.languageCode,
+      localeModelId: target.modelId,
     })
 
     await pipeline(audioStream, createWriteStream(outPath))

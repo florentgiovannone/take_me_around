@@ -65,8 +65,9 @@ function localeTargets() {
       voiceId:
         process.env[entry.envVoiceKey] ??
         entry.voiceId ??
-        (entry.locale === "tr" ? enVoiceId : undefined),
+        (entry.locale === "tr" || entry.locale === "cy" ? enVoiceId : undefined),
       languageCode: entry.languageCode,
+      modelId: entry.modelId,
     })),
   ]
 
@@ -79,7 +80,7 @@ function localeTargets() {
   return all
 }
 
-async function synthesize({ speechText, voiceId, languageCode }) {
+async function synthesize({ speechText, voiceId, languageCode, localeModelId }) {
   const response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
     method: "POST",
     headers: {
@@ -89,7 +90,7 @@ async function synthesize({ speechText, voiceId, languageCode }) {
     },
     body: JSON.stringify({
       text: speechText,
-      model_id: modelId,
+      model_id: localeModelId ?? modelId,
       language_code: languageCode,
       apply_text_normalization: "auto",
     }),
@@ -177,6 +178,7 @@ for (const localeTarget of targets) {
       speechText: spokenText,
       voiceId: localeTarget.voiceId,
       languageCode: localeTarget.languageCode,
+      localeModelId: localeTarget.modelId,
     })
     await pipeline(stream, createWriteStream(outPath))
     generated += 1

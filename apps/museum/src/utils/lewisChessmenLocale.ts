@@ -10,6 +10,7 @@ import { LEWIS_CHESSMEN_KO } from "../data/lewisChessmen.ko"
 import { LEWIS_CHESSMEN_PT } from "../data/lewisChessmen.pt"
 import { LEWIS_CHESSMEN_TR } from "../data/lewisChessmen.tr"
 import { LEWIS_CHESSMEN_ZH } from "../data/lewisChessmen.zh"
+import { LEWIS_CHESSMEN_CY } from "../data/lewisChessmen.cy"
 import {
   detectArtworkPageLocale,
   type ArtworkPageLocale,
@@ -32,6 +33,7 @@ const LOCALES: Record<Exclude<ArtworkPageLocale, "en">, LewisChessmenCopy> = {
   pt: LEWIS_CHESSMEN_PT,
   tr: LEWIS_CHESSMEN_TR,
   it: LEWIS_CHESSMEN_IT,
+  cy: LEWIS_CHESSMEN_CY,
 }
 
 export function resolveLewisChessmenCopy(locale: ArtworkPageLocale): LewisChessmenCopy {

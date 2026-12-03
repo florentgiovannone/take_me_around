@@ -10,6 +10,7 @@ import { SUTTON_HOO_HELMET_KO } from "../data/suttonHooHelmet.ko"
 import { SUTTON_HOO_HELMET_PT } from "../data/suttonHooHelmet.pt"
 import { SUTTON_HOO_HELMET_TR } from "../data/suttonHooHelmet.tr"
 import { SUTTON_HOO_HELMET_ZH } from "../data/suttonHooHelmet.zh"
+import { SUTTON_HOO_HELMET_CY } from "../data/suttonHooHelmet.cy"
 import {
   detectArtworkPageLocale,
   type ArtworkPageLocale,
@@ -32,6 +33,7 @@ const LOCALES: Record<Exclude<ArtworkPageLocale, "en">, SuttonHooHelmetCopy> = {
   pt: SUTTON_HOO_HELMET_PT,
   tr: SUTTON_HOO_HELMET_TR,
   it: SUTTON_HOO_HELMET_IT,
+  cy: SUTTON_HOO_HELMET_CY,
 }
 
 export function resolveSuttonHooHelmetCopy(locale: ArtworkPageLocale): SuttonHooHelmetCopy {

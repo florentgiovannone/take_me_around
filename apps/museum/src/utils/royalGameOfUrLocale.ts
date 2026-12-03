@@ -10,6 +10,7 @@ import { ROYAL_GAME_OF_UR_KO } from "../data/royalGameOfUr.ko"
 import { ROYAL_GAME_OF_UR_PT } from "../data/royalGameOfUr.pt"
 import { ROYAL_GAME_OF_UR_TR } from "../data/royalGameOfUr.tr"
 import { ROYAL_GAME_OF_UR_ZH } from "../data/royalGameOfUr.zh"
+import { ROYAL_GAME_OF_UR_CY } from "../data/royalGameOfUr.cy"
 import {
   detectArtworkPageLocale,
   type ArtworkPageLocale,
@@ -32,6 +33,7 @@ const LOCALES: Record<Exclude<ArtworkPageLocale, "en">, RoyalGameOfUrCopy> = {
   pt: ROYAL_GAME_OF_UR_PT,
   tr: ROYAL_GAME_OF_UR_TR,
   it: ROYAL_GAME_OF_UR_IT,
+  cy: ROYAL_GAME_OF_UR_CY,
 }
 
 export function resolveRoyalGameOfUrCopy(locale: ArtworkPageLocale): RoyalGameOfUrCopy {

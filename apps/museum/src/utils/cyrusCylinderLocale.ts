@@ -10,6 +10,7 @@ import { CYRUS_CYLINDER_KO } from "../data/cyrusCylinder.ko"
 import { CYRUS_CYLINDER_PT } from "../data/cyrusCylinder.pt"
 import { CYRUS_CYLINDER_TR } from "../data/cyrusCylinder.tr"
 import { CYRUS_CYLINDER_ZH } from "../data/cyrusCylinder.zh"
+import { CYRUS_CYLINDER_CY } from "../data/cyrusCylinder.cy"
 import {
   detectArtworkPageLocale,
   type ArtworkPageLocale,
@@ -32,6 +33,7 @@ const LOCALES: Record<Exclude<ArtworkPageLocale, "en">, CyrusCylinderCopy> = {
   pt: CYRUS_CYLINDER_PT,
   tr: CYRUS_CYLINDER_TR,
   it: CYRUS_CYLINDER_IT,
+  cy: CYRUS_CYLINDER_CY,
 }
 
 export function resolveCyrusCylinderCopy(locale: ArtworkPageLocale): CyrusCylinderCopy {

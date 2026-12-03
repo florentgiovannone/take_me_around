@@ -1,4 +1,4 @@
-export type ArtworkLocale = "en" | "fr" | "ja" | "ar" | "de" | "es" | "ko" | "zh" | "pt" | "tr" | "it"
+export type ArtworkLocale = "en" | "fr" | "ja" | "ar" | "de" | "es" | "ko" | "zh" | "pt" | "tr" | "it" | "cy"
 
 const enModules = import.meta.glob<string>("./en/*.mp3", {
   eager: true,
@@ -55,6 +55,11 @@ const itModules = import.meta.glob<string>("./it/*.mp3", {
   import: "default",
 })
 
+const cyModules = import.meta.glob<string>("./cy/*.mp3", {
+  eager: true,
+  import: "default",
+})
+
 function indexAudioBySlug(modules: Record<string, string>) {
   const audio: Partial<Record<string, string>> = {}
   for (const [path, url] of Object.entries(modules)) {
@@ -76,6 +81,7 @@ const LOCALIZED_AUDIO: Partial<Record<ArtworkLocale, Partial<Record<string, stri
   pt: indexAudioBySlug(ptModules),
   tr: indexAudioBySlug(trModules),
   it: indexAudioBySlug(itModules),
+  cy: indexAudioBySlug(cyModules),
 }
 
 export function getArtworkAudio(slug: string, locale: ArtworkLocale = "en"): string | undefined {

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "intro",
+    "title": "Cyflwyniad",
+    "speechText": "Teml Dendur yw'r unig deml Eifftaidd gyflawn yn Hemisffer y Gorllewin. Adeiladwyd ar lan orllewinol y Nil yn Nwbia Isaf tua 15 CC, fe'i comisiynwyd gan Augustus, yr ymerawdwr Rhufeinig cyntaf yn yr Aifft, a'i chysegru i'r dduwies Isis ac i ddau frawd lleol, Pediese a Pihor, a barchwyd fel lled-dduwiau ar ôl boddi yn yr afon."
+  },
+  {
+    "id": "political-temple",
+    "title": "Teml wleidyddol mewn talaith Rufeinig",
+    "speechText": "Ar ôl i Augustus orchfygu Cleopatra a Mark Antony, canolodd weinyddiaeth temlau'r Aifft a chomisiynodd brosiectau adeiladu ar gyfer duwiau rhanbarthol. Roedd y gysegrfa dywodfaen fach yn Dendur yn un ohonynt. Ar ei muriau mae Augustus yn ymddangos fel pharaoh, gan wneud offrymau i'r duwiau — theatr ymerodrol wedi'i hanelu at ddeiliaid Nwbiaidd a oedd yn dal i addoli yn yr hen ffordd."
+  },
+  {
+    "id": "reading-walls",
+    "title": "Darllen y muriau",
+    "speechText": "Roedd temlau Eifftaidd yn ddelweddau o'r byd naturiol: y gysegrfa oedd y twmpath cyntefig, y colofnau gorsydd y Nil, y nenfwd yr awyr. Yn Dendur, mae papyrws a lotws yn tyfu o'r sylfaen; mae colofnau'r porth yn codi fel coesynnau papyrws; mae lintel y giât yn dangos disg haul ac adenydd Horus; mae nenfwd y porth yn llawn fwlturiaid; mae muriau allanol yn dangos y brenin yn offrymu i dduwdodau; ac ar wal gefn y gysegrfa mae Pihor yn addoli Isis. Mae llawer o gartouches yn darllen yn syml \"pharaoh\", llwybr byr y gellid ei ailddefnyddio yn y cyfnod Rhufeinig."
+  },
+  {
+    "id": "rescued-from-nile",
+    "title": "Wedi'i hachub o'r Nil",
+    "speechText": "Pan adeiladodd yr Aifft Argae Uchel Aswan, bygythiodd Llyn Nasser ddwsinau o henebion. Arweiniodd UNESCO achub rhyngwladol. Mewn diolch rhoddodd yr Aifft Deml Dendur i bobl America yn 1965. Fe'i dyfarnwyd i'r Amgueddfa Fetropolitan, cyrhaeddodd mewn cannoedd o greits, a'i hail-gynnull yn yr adain ogleddol, a agorodd yn 1978 wrth ochr pwll adlewyrchol sy'n sefyll yn lle'r Nil."
+  },
+  {
+    "id": "looking-closely",
+    "title": "Edrych yn agos",
+    "speechText": "Nesewch o'r giât yn gyntaf. Y tu mewn rydych yn pasio trwy dair gofod o sancteiddrwydd cynyddol: pronaos gyda dwy golofn, ystafell offrymu, a chysegrfa Isis. Ar y tu allan chwiliwch am graffiti Groeg a Choptig — enwau pererinion wedi'u torri i'r garreg dros bron ddwy fileniwm. Mae Oriel 131 ar ben gogleddol yr Amgueddfa; caniatewch tua ugain munud, mwy os yw'r golau'n dda."
+  }
+]

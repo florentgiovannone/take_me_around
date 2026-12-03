@@ -50,8 +50,8 @@ export const ARTWORK_LOCALE_TARGETS = [
   },
   {
     locale: "zh",
-    deepl: "ZH",
-    label: "Chinese",
+    deepl: "ZH-HANS",
+    label: "Simplified Chinese",
     voiceId: "hkfHEbBvdQFNX4uWHqRF",
     languageCode: "zh",
     envVoiceKey: "ELEVENLABS_VOICE_ID_ZH",
@@ -79,5 +79,15 @@ export const ARTWORK_LOCALE_TARGETS = [
     voiceId: "MLpDWJvrjFIdb63xbJp8",
     languageCode: "it",
     envVoiceKey: "ELEVENLABS_VOICE_ID_IT",
+  },
+  {
+    locale: "cy",
+    deepl: "CY",
+    label: "Welsh",
+    voiceId: null,
+    languageCode: "cy",
+    envVoiceKey: "ELEVENLABS_VOICE_ID_CY",
+    // multilingual_v2 does not include Welsh; v3 does.
+    modelId: "eleven_v3",
   },
 ]

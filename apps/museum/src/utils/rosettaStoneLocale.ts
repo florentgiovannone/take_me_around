@@ -10,6 +10,7 @@ import { ROSETTA_STONE_KO } from "../data/rosettaStone.ko"
 import { ROSETTA_STONE_PT } from "../data/rosettaStone.pt"
 import { ROSETTA_STONE_TR } from "../data/rosettaStone.tr"
 import { ROSETTA_STONE_ZH } from "../data/rosettaStone.zh"
+import { ROSETTA_STONE_CY } from "../data/rosettaStone.cy"
 import {
   detectArtworkPageLocale,
   type ArtworkPageLocale,
@@ -32,6 +33,7 @@ const LOCALES: Record<Exclude<ArtworkPageLocale, "en">, RosettaStoneCopy> = {
   pt: ROSETTA_STONE_PT,
   tr: ROSETTA_STONE_TR,
   it: ROSETTA_STONE_IT,
+  cy: ROSETTA_STONE_CY,
 }
 
 export function resolveRosettaStoneCopy(locale: ArtworkPageLocale): RosettaStoneCopy {

@@ -10,6 +10,7 @@ import { TEMPLE_OF_DENDUR_KO } from "../data/templeOfDendur.ko"
 import { TEMPLE_OF_DENDUR_PT } from "../data/templeOfDendur.pt"
 import { TEMPLE_OF_DENDUR_TR } from "../data/templeOfDendur.tr"
 import { TEMPLE_OF_DENDUR_ZH } from "../data/templeOfDendur.zh"
+import { TEMPLE_OF_DENDUR_CY } from "../data/templeOfDendur.cy"
 import { detectArtworkPageLocale, type ArtworkPageLocale } from "./artworkPageLocale"
 
 export function detectTempleOfDendurLocale(
@@ -29,6 +30,7 @@ const LOCALES: Record<Exclude<ArtworkPageLocale, "en">, TempleOfDendurCopy> = {
   pt: TEMPLE_OF_DENDUR_PT,
   tr: TEMPLE_OF_DENDUR_TR,
   it: TEMPLE_OF_DENDUR_IT,
+  cy: TEMPLE_OF_DENDUR_CY,
 }
 
 export function resolveTempleOfDendurCopy(locale: ArtworkPageLocale): TempleOfDendurCopy {

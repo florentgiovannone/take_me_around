@@ -10,6 +10,7 @@ import { GOLDEN_BOYS_KO } from "../data/goldenBoys.ko"
 import { GOLDEN_BOYS_PT } from "../data/goldenBoys.pt"
 import { GOLDEN_BOYS_TR } from "../data/goldenBoys.tr"
 import { GOLDEN_BOYS_ZH } from "../data/goldenBoys.zh"
+import { GOLDEN_BOYS_CY } from "../data/goldenBoys.cy"
 import {
   detectArtworkPageLocale,
   type ArtworkPageLocale,
@@ -32,6 +33,7 @@ const LOCALES: Record<Exclude<ArtworkPageLocale, "en">, GoldenBoysCopy> = {
   pt: GOLDEN_BOYS_PT,
   tr: GOLDEN_BOYS_TR,
   it: GOLDEN_BOYS_IT,
+  cy: GOLDEN_BOYS_CY,
 }
 
 export function resolveGoldenBoysCopy(locale: ArtworkPageLocale): GoldenBoysCopy {

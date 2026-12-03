@@ -10,6 +10,7 @@ import { HOA_HAKANANAI_KO } from "../data/hoaHakananai.ko"
 import { HOA_HAKANANAI_PT } from "../data/hoaHakananai.pt"
 import { HOA_HAKANANAI_TR } from "../data/hoaHakananai.tr"
 import { HOA_HAKANANAI_ZH } from "../data/hoaHakananai.zh"
+import { HOA_HAKANANAI_CY } from "../data/hoaHakananai.cy"
 import { detectArtworkPageLocale } from "./artworkPageLocale"
 
 export function detectHoaLocale(search?: Pick<URLSearchParams, "get">): HoaHakananaiLocale {
@@ -27,6 +28,7 @@ const LOCALES: Record<Exclude<HoaHakananaiLocale, "en">, HoaHakananaiCopy> = {
   pt: HOA_HAKANANAI_PT,
   tr: HOA_HAKANANAI_TR,
   it: HOA_HAKANANAI_IT,
+  cy: HOA_HAKANANAI_CY,
 }
 
 export function resolveHoaCopy(locale: HoaHakananaiLocale): HoaHakananaiCopy {
