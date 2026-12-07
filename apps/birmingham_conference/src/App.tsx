@@ -14,6 +14,10 @@ import "./styles/home.css"
 function PageTitle() {
   const { pathname } = useLocation()
   useEffect(() => {
+    if (pathname === "/dashboard") {
+      document.title = "TMA Museums and Galleries Dashboard Demonstrator"
+      return
+    }
     if (pathname.startsWith("/pack/")) {
       document.title = "Claim pack | Museum Association Conference"
       return
@@ -23,7 +27,6 @@ function PageTitle() {
       "/": "Take Me Around",
       "/allpages": "All Pages",
       "/latest": "Latest scan",
-      "/dashboard": "Dashboard",
       "/admindashboard": "Admin dashboard",
       [REGISTRATION_PATH]: "Register interest",
     }

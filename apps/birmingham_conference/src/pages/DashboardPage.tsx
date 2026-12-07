@@ -108,7 +108,7 @@ export default function DashboardPage({
   const title =
     scope === "birmingham_conference_admin"
       ? "Museum Association Conference · Admin"
-      : "Museum Association Conference"
+      : "TMA Museums & Galleries Demonstrations Dashboard"
   const subtitle =
     scope === "birmingham_conference_admin"
       ? "Live Museum Association Conference tag activity"
@@ -325,6 +325,9 @@ export default function DashboardPage({
               </button>
             ) : null}
           </div>
+          <p className="birmingham-dashboard-note">
+            Note: click-throughs from a digital copy booklet do not register data points in this dashboard - only taps originating from a physical Genie descriptor can be authenticated as data records.
+          </p>
         </div>
         {isAdmin ? (
           <div className="birmingham-admin-logout">

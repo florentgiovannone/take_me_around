@@ -246,6 +246,16 @@
   background: rgba(247, 243, 234, 0.08);
 }
 
+.birmingham-dashboard-note {
+  max-width: 46rem;
+  margin: 0.95rem auto 0;
+  color: #d7c4a4;
+  font-family: "Outfit", "Avenir Next", sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
 @media (max-width: 42rem) {
   .birmingham-day-filter {
     display: grid;
