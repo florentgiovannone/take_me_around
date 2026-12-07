@@ -8,7 +8,11 @@
     "test:host": "vite --host 0.0.0.0 --port 4173 --mode test",
     "build": "tsc --noEmit -p tsconfig.app.json && vite build",
     "preview": "vite preview",
-    "preview:test:host": "vite preview --host 0.0.0.0 --port 4173"
+    "preview:test:host": "vite preview --host 0.0.0.0 --port 4173",
+    "translate:officer-and-laughing-girl": "node ../museum/scripts/translate-artwork.mjs --artwork officer-and-laughing-girl",
+    "generate:officer-and-laughing-girl-audio": "node ../museum/scripts/generate-artwork-audio.mjs --artwork officer-and-laughing-girl",
+    "translate:composition-8": "node ../museum/scripts/translate-artwork.mjs --artwork composition-8",
+    "generate:composition-8-audio": "node ../museum/scripts/generate-artwork-audio.mjs --artwork composition-8"
   },
   "dependencies": {
     "@tma/brand": "*",

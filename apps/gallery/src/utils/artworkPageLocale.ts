@@ -10,6 +10,7 @@ export type ArtworkPageLocale =
   | "pt"
   | "tr"
   | "it"
+  | "cy"
 
 const FORCED_LOCALE_ALIASES: Record<string, ArtworkPageLocale> = {
   en: "en",
@@ -31,12 +32,21 @@ const FORCED_LOCALE_ALIASES: Record<string, ArtworkPageLocale> = {
   zh: "zh",
   cn: "zh",
   chinese: "zh",
+  "zh-cn": "zh",
+  "zh-hans": "zh",
+  simplified: "zh",
+  "simplified-chinese": "zh",
+  "simplifiedchinese": "zh",
   pt: "pt",
   portuguese: "pt",
   tr: "tr",
   turkish: "tr",
   it: "it",
   italian: "it",
+  cy: "cy",
+  welsh: "cy",
+  cymraeg: "cy",
+  "cy-gb": "cy",
 }
 
 const BROWSER_PREFIXES: [string, ArtworkPageLocale][] = [
@@ -50,6 +60,7 @@ const BROWSER_PREFIXES: [string, ArtworkPageLocale][] = [
   ["pt", "pt"],
   ["tr", "tr"],
   ["it", "it"],
+  ["cy", "cy"],
 ]
 
 export function detectArtworkPageLocale(

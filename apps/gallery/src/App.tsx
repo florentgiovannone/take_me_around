@@ -8,6 +8,8 @@ import StarryNightPage from "./pages/StarryNightPage"
 import TwoFridasPage from "./pages/TwoFridasPage"
 import TheKissPage from "./pages/TheKissPage"
 import StarOfBetlehemPage from "./pages/StarOfBetlehemPage"
+import OfficerAndLaughingGirlPage from "./pages/OfficerAndLaughingGirlPage"
+import Composition8Page from "./pages/Composition8Page"
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage"
 import UnderlyingTechnologyPage from "./pages/UnderlyingTechnologyPage"
 import ContactPage from "./pages/ContactPage"
@@ -31,6 +33,8 @@ const PAGE_TITLES: Record<string, string> = {
   "/the-kiss": "The Kiss",
   "/the-star-of-bethlehem": "The Star of Betlehem",
   "/the-star-of-betlehem": "The Star of Betlehem",
+  "/officer-and-laughing-girl": "Officer and Laughing Girl",
+  "/composition-8": "Composition 8",
   "/underlying-technology": "Underlying Technology",
   "/contact": "Contact",
   "/privacy-policy": "Privacy Policy",
@@ -86,6 +90,12 @@ function AllPage() {
         <Link to="/the-star-of-bethlehem">Go to The Star of Betlehem page</Link>
       </p>
       <p>
+        <Link to="/officer-and-laughing-girl">Go to Officer and Laughing Girl page</Link>
+      </p>
+      <p>
+        <Link to="/composition-8">Go to Composition 8 page</Link>
+      </p>
+      <p>
         <Link to="/privacy-policy">Go to Privacy Policy page</Link>
       </p>
       <p>
@@ -139,6 +149,8 @@ function App() {
         <Route path="/the-kiss" element={<TheKissPage />} />
         <Route path="/the-star-of-bethlehem" element={<StarOfBetlehemPage />} />
         <Route path="/the-star-of-betlehem" element={<Navigate to="/the-star-of-bethlehem" replace />} />
+        <Route path="/officer-and-laughing-girl" element={<OfficerAndLaughingGirlPage />} />
+        <Route path="/composition-8" element={<Composition8Page />} />
         <Route path="/underlying-technology" element={<UnderlyingTechnologyPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/dashboard" element={<Dashboard />} />

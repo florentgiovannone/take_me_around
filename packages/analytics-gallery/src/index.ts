@@ -52,6 +52,8 @@ export const TRACKED_GALLERY_ARTWORKS = [
   { title: "The Starry Night", path: "/the-starry-night" },
   { title: "Mona Lisa", path: "/mona-lisa" },
   { title: "The Kiss", path: "/the-kiss" },
+  { title: "Officer and Laughing Girl", path: "/officer-and-laughing-girl" },
+  { title: "Composition 8", path: "/composition-8" },
 ] as const
 
 export type TrackedArtwork = (typeof TRACKED_GALLERY_ARTWORKS)[number]

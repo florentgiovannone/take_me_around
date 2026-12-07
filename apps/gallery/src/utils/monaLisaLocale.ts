@@ -10,6 +10,7 @@ import { MONA_LISA_KO } from "../data/monaLisa.ko"
 import { MONA_LISA_PT } from "../data/monaLisa.pt"
 import { MONA_LISA_TR } from "../data/monaLisa.tr"
 import { MONA_LISA_ZH } from "../data/monaLisa.zh"
+import { MONA_LISA_CY } from "../data/monaLisa.cy"
 import {
   detectArtworkPageLocale,
   type ArtworkPageLocale,
@@ -32,6 +33,7 @@ const LOCALES: Record<Exclude<ArtworkPageLocale, "en">, MonaLisaCopy> = {
   pt: MONA_LISA_PT,
   tr: MONA_LISA_TR,
   it: MONA_LISA_IT,
+  cy: MONA_LISA_CY,
 }
 
 export function resolveMonaLisaCopy(locale: ArtworkPageLocale): MonaLisaCopy {

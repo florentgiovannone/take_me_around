@@ -111,4 +111,31 @@ const namedSerialPair = [
   assert.equal(entry?.seen[0]?.int_id, 5994)
 }
 
+{
+  const newArtworks = [
+    {
+      int_id: 6100,
+      dtm_timestamp: "2026-12-07T10:00:00.000000",
+      txt_uid: null,
+      text_name: "Officer and Laughing Girl",
+      txt_message_type: "REDIRECTED",
+      txt_message: "https://takemearound.gallery/officer-and-laughing-girl",
+    },
+    {
+      int_id: 6101,
+      dtm_timestamp: "2026-12-07T10:05:00.000000",
+      txt_uid: null,
+      text_name: "Composition 8",
+      txt_message_type: "REDIRECTED",
+      txt_message: "https://takemearound.gallery/composition-8",
+    },
+  ]
+  const entries = buildGalleryActivityEntries(newArtworks)
+  assert.equal(entries.length, 2, "tracks Officer and Laughing Girl and Composition 8")
+  assert.deepEqual(
+    entries.map((entry) => entry.artworkTitle),
+    ["Composition 8", "Officer and Laughing Girl"]
+  )
+}
+
 console.log("analytics-gallery smoke: ok")

@@ -10,6 +10,7 @@ import { FALLEN_MADONNA_KO } from "../data/fallenMadonna.ko"
 import { FALLEN_MADONNA_PT } from "../data/fallenMadonna.pt"
 import { FALLEN_MADONNA_TR } from "../data/fallenMadonna.tr"
 import { FALLEN_MADONNA_ZH } from "../data/fallenMadonna.zh"
+import { FALLEN_MADONNA_CY } from "../data/fallenMadonna.cy"
 import {
   detectArtworkPageLocale,
   type ArtworkPageLocale,
@@ -32,6 +33,7 @@ const LOCALES: Record<Exclude<ArtworkPageLocale, "en">, FallenMadonnaCopy> = {
   pt: FALLEN_MADONNA_PT,
   tr: FALLEN_MADONNA_TR,
   it: FALLEN_MADONNA_IT,
+  cy: FALLEN_MADONNA_CY,
 }
 
 export function resolveFallenMadonnaCopy(locale: ArtworkPageLocale): FallenMadonnaCopy {

@@ -10,6 +10,7 @@ import { EDMOND_DE_BELAMY_KO } from "../data/edmondDeBelamy.ko"
 import { EDMOND_DE_BELAMY_PT } from "../data/edmondDeBelamy.pt"
 import { EDMOND_DE_BELAMY_TR } from "../data/edmondDeBelamy.tr"
 import { EDMOND_DE_BELAMY_ZH } from "../data/edmondDeBelamy.zh"
+import { EDMOND_DE_BELAMY_CY } from "../data/edmondDeBelamy.cy"
 import {
   detectArtworkPageLocale,
   type ArtworkPageLocale,
@@ -32,6 +33,7 @@ const LOCALES: Record<Exclude<ArtworkPageLocale, "en">, EdmondDeBelamyCopy> = {
   pt: EDMOND_DE_BELAMY_PT,
   tr: EDMOND_DE_BELAMY_TR,
   it: EDMOND_DE_BELAMY_IT,
+  cy: EDMOND_DE_BELAMY_CY,
 }
 
 export function resolveEdmondDeBelamyCopy(locale: ArtworkPageLocale): EdmondDeBelamyCopy {

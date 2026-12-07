@@ -10,6 +10,7 @@ import { QINGMING_FESTIVAL_KO } from "../data/qingmingFestival.ko"
 import { QINGMING_FESTIVAL_PT } from "../data/qingmingFestival.pt"
 import { QINGMING_FESTIVAL_TR } from "../data/qingmingFestival.tr"
 import { QINGMING_FESTIVAL_ZH } from "../data/qingmingFestival.zh"
+import { QINGMING_FESTIVAL_CY } from "../data/qingmingFestival.cy"
 import {
   detectArtworkPageLocale,
   type ArtworkPageLocale,
@@ -32,6 +33,7 @@ const LOCALES: Record<Exclude<ArtworkPageLocale, "en">, QingmingFestivalCopy> = 
   pt: QINGMING_FESTIVAL_PT,
   tr: QINGMING_FESTIVAL_TR,
   it: QINGMING_FESTIVAL_IT,
+  cy: QINGMING_FESTIVAL_CY,
 }
 
 export function resolveQingmingFestivalCopy(locale: ArtworkPageLocale): QingmingFestivalCopy {

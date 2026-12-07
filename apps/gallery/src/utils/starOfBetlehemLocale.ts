@@ -10,6 +10,7 @@ import { STAR_OF_BETLEHEM_KO } from "../data/starOfBetlehem.ko"
 import { STAR_OF_BETLEHEM_PT } from "../data/starOfBetlehem.pt"
 import { STAR_OF_BETLEHEM_TR } from "../data/starOfBetlehem.tr"
 import { STAR_OF_BETLEHEM_ZH } from "../data/starOfBetlehem.zh"
+import { STAR_OF_BETLEHEM_CY } from "../data/starOfBetlehem.cy"
 import {
   detectArtworkPageLocale,
   type ArtworkPageLocale,
@@ -32,6 +33,7 @@ const LOCALES: Record<Exclude<ArtworkPageLocale, "en">, StarOfBetlehemCopy> = {
   pt: STAR_OF_BETLEHEM_PT,
   tr: STAR_OF_BETLEHEM_TR,
   it: STAR_OF_BETLEHEM_IT,
+  cy: STAR_OF_BETLEHEM_CY,
 }
 
 export function resolveStarOfBetlehemCopy(locale: ArtworkPageLocale): StarOfBetlehemCopy {

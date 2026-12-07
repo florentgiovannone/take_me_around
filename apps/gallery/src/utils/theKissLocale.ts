@@ -10,6 +10,7 @@ import { THE_KISS_KO } from "../data/theKiss.ko"
 import { THE_KISS_PT } from "../data/theKiss.pt"
 import { THE_KISS_TR } from "../data/theKiss.tr"
 import { THE_KISS_ZH } from "../data/theKiss.zh"
+import { THE_KISS_CY } from "../data/theKiss.cy"
 import {
   detectArtworkPageLocale,
   type ArtworkPageLocale,
@@ -32,6 +33,7 @@ const LOCALES: Record<Exclude<ArtworkPageLocale, "en">, TheKissCopy> = {
   pt: THE_KISS_PT,
   tr: THE_KISS_TR,
   it: THE_KISS_IT,
+  cy: THE_KISS_CY,
 }
 
 export function resolveTheKissCopy(locale: ArtworkPageLocale): TheKissCopy {

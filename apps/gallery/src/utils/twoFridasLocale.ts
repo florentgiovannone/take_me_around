@@ -10,6 +10,7 @@ import { TWO_FRIDAS_KO } from "../data/twoFridas.ko"
 import { TWO_FRIDAS_PT } from "../data/twoFridas.pt"
 import { TWO_FRIDAS_TR } from "../data/twoFridas.tr"
 import { TWO_FRIDAS_ZH } from "../data/twoFridas.zh"
+import { TWO_FRIDAS_CY } from "../data/twoFridas.cy"
 import {
   detectArtworkPageLocale,
   type ArtworkPageLocale,
@@ -32,6 +33,7 @@ const LOCALES: Record<Exclude<ArtworkPageLocale, "en">, TwoFridasCopy> = {
   pt: TWO_FRIDAS_PT,
   tr: TWO_FRIDAS_TR,
   it: TWO_FRIDAS_IT,
+  cy: TWO_FRIDAS_CY,
 }
 
 export function resolveTwoFridasCopy(locale: ArtworkPageLocale): TwoFridasCopy {
