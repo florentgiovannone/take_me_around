@@ -58,10 +58,11 @@ body {
   margin: 0;
   color: var(--tma-hero-title);
   font-family: var(--tma-font-title);
-  font-size: calc(52px * var(--tma-type-scale));
+  font-size: clamp(calc(26px * var(--tma-type-scale)), calc(7.2vw * var(--tma-type-scale)), calc(52px * var(--tma-type-scale)));
   font-weight: 460;
   letter-spacing: -0.02em;
   line-height: 1.05;
+  overflow-wrap: break-word;
 }
 
 .tma-brand-hero p.tma-brand-hero-detail {
@@ -122,6 +123,7 @@ body {
   color: var(--tma-navy);
   font-size: calc(28px * var(--tma-type-scale));
   line-height: 1.15;
+  overflow-wrap: break-word;
 }
 
 .tma-brand-column p {
@@ -185,6 +187,8 @@ body {
 }
 
 @media (max-width: 640px) {
+  .tma-brand-hero,
+  .tma-brand-column,
   .the-kiss .tma-text-size,
   .the-temple-of-dendur .tma-text-size {
     padding-right: 20px;

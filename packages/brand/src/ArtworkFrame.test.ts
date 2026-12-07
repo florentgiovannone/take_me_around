@@ -1,6 +1,14 @@
+import { readFileSync } from "node:fs"
+import { dirname, resolve } from "node:path"
+import { fileURLToPath } from "node:url"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { ArtworkFrame, BrandHeader } from "./index"
+
+const brandCss = readFileSync(
+  resolve(dirname(fileURLToPath(import.meta.url)), "./brand.css"),
+  "utf8"
+)
 
 describe("BrandHeader", () => {
   it("links the wordmark to the app home", () => {
@@ -78,5 +86,12 @@ describe("ArtworkFrame", () => {
     expect(html).not.toContain("tma-brand-banner")
     expect(html).not.toContain("Listen")
     expect(html).toContain("About the painting.")
+  })
+
+  it("scales hero title typography with clamp() and break-word so long words fit mobile viewports", () => {
+    expect(brandCss).toMatch(
+      /\.tma-brand-hero h1\s*\{[^}]*font-size:\s*clamp\(\s*calc\(26px \* var\(--tma-type-scale\)\),\s*calc\(7\.2vw \* var\(--tma-type-scale\)\),\s*calc\(52px \* var\(--tma-type-scale\)\)\s*\)/
+    )
+    expect(brandCss).toMatch(/\.tma-brand-hero h1\s*\{[^}]*overflow-wrap:\s*break-word/)
   })
 })
