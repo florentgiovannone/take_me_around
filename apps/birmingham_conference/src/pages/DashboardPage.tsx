@@ -107,12 +107,12 @@ export default function DashboardPage({
   const isAdmin = scope === "birmingham_conference_admin"
   const title =
     scope === "birmingham_conference_admin"
-      ? "Museum Association Conference · Admin"
+      ? "TMA Museums & Galleries Demonstrations · Admin"
       : "TMA Museums & Galleries Demonstrations Dashboard"
   const subtitle =
     scope === "birmingham_conference_admin"
-      ? "Live Museum Association Conference tag activity"
-      : "Live Museum Association Conference activity"
+      ? "Live tag activity"
+      : "Live demonstration activity"
   const [logs, setLogs] = useState<PoiseLog[]>(() => readArtworkScans())
   const [packCache, setPackCache] = useState<PackLookupCache>({})
   const [loading, setLoading] = useState(true)

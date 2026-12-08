@@ -77,7 +77,7 @@ describe("handleAdminGate", () => {
     if (result.kind === "html") {
       expect(result.status).toBe(200)
       expect(result.body).toContain('type="password"')
-      expect(result.body).toContain("Museum Association Conference")
+      expect(result.body).toContain("TMA Museums & Galleries Demonstrations")
       expect(result.body).not.toContain("That password is not correct.")
     }
   })

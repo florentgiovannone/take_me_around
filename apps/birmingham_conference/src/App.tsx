@@ -22,12 +22,15 @@ function PageTitle() {
       document.title = "Claim pack | Museum Association Conference"
       return
     }
+    if (pathname === "/admindashboard") {
+      document.title = "Admin dashboard | TMA Museums and Galleries Dashboard Demonstrator"
+      return
+    }
     const artwork = BIRMINGHAM_CONFERENCE_ARTWORKS.find((item) => item.path === pathname)
     const titles: Record<string, string> = {
       "/": "Take Me Around",
       "/allpages": "All Pages",
       "/latest": "Latest scan",
-      "/admindashboard": "Admin dashboard",
       [REGISTRATION_PATH]: "Register interest",
     }
     const page = artwork?.title ?? titles[pathname]

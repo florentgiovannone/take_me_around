@@ -353,8 +353,8 @@ export function scopeLabel(scope: SiteScope): string {
   if (scope === "yesterday_forever") return "Yesterday Forever"
   if (scope === "frieze_gallery") return "Frieze Gallery"
   if (scope === "sevendials") return "Seven Dials"
-  if (scope === "birmingham_conference") return "Museum Association Conference"
-  if (scope === "birmingham_conference_admin") return "Museum Association Conference · Admin"
+  if (scope === "birmingham_conference") return "TMA Museums & Galleries Demonstrations"
+  if (scope === "birmingham_conference_admin") return "TMA Museums & Galleries Demonstrations · Admin"
   return SITE_META[scope].label
 }
 
@@ -373,9 +373,9 @@ export function scopeSubtitle(scope: SiteScope): string {
   if (scope === "arkin") {
     return `Live ${SITE_META.arkin.label} activity`
   }
-  if (scope === "birmingham_conference") return "Live Museum Association Conference activity"
+  if (scope === "birmingham_conference") return "Live demonstration activity"
   if (scope === "birmingham_conference_admin") {
-    return "Live Museum Association Conference tag activity"
+    return "Live tag activity"
   }
   return `Live ${SITE_META[scope].domainLabel} activity`
 }
@@ -408,8 +408,8 @@ export function scopeBadgeLabel(scope: SiteScope): string {
   if (scope === "yesterday_forever") return "Yesterday Forever"
   if (scope === "frieze_gallery") return "Frieze Gallery"
   if (scope === "sevendials") return "Seven Dials"
-  if (scope === "birmingham_conference") return "Museum Association Conference"
-  if (scope === "birmingham_conference_admin") return "Museum Association Conference · Admin"
+  if (scope === "birmingham_conference") return "TMA Museums & Galleries Demonstrations"
+  if (scope === "birmingham_conference_admin") return "TMA Museums & Galleries Demonstrations · Admin"
   return SITE_META[scope].domainLabel
 }
 
@@ -426,7 +426,7 @@ export function scopeOptionLabel(scope: SiteScope, _combinedSiteIds: SiteId[] = 
   if (scope === "yesterday_forever") return "Yesterday Forever"
   if (scope === "frieze_gallery") return "Frieze Gallery"
   if (scope === "sevendials") return "Seven Dials"
-  if (scope === "birmingham_conference") return "Museum Association Conference"
-  if (scope === "birmingham_conference_admin") return "Museum Association Conference · Admin"
+  if (scope === "birmingham_conference") return "TMA Museums & Galleries Demonstrations"
+  if (scope === "birmingham_conference_admin") return "TMA Museums & Galleries Demonstrations · Admin"
   return `${SITE_META[scope].label} (${SITE_META[scope].domainLabel})`
 }
