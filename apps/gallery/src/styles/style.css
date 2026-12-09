@@ -3319,4 +3319,15 @@
     color: var(--tma-brand);
     font-weight: 700;
   }
+
+  .tma-brand-hero,
+  .tma-brand-column {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .tma-brand-hero h1 {
+    font-size: clamp(calc(26px * var(--tma-type-scale)), calc(7.2vw * var(--tma-type-scale)), calc(52px * var(--tma-type-scale)));
+    overflow-wrap: break-word;
+  }
 }
