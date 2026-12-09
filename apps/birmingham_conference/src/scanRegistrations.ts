@@ -55,6 +55,15 @@ export function todayUtcDayKey(now = new Date()): string {
   return utcDayKey(now)
 }
 
+export const DASHBOARD_EARLIEST_UTC_DAY = "2026-11-11"
+
+export function dashboardDayRange(range: UtcDayRange): UtcDayRange {
+  const { from, to } = normalizeUtcDayRange(range)
+  const nextFrom = !from || from < DASHBOARD_EARLIEST_UTC_DAY ? DASHBOARD_EARLIEST_UTC_DAY : from
+  const nextTo = to && to < DASHBOARD_EARLIEST_UTC_DAY ? DASHBOARD_EARLIEST_UTC_DAY : to
+  return normalizeUtcDayRange({ from: nextFrom, to: nextTo })
+}
+
 export type UtcDayRange = {
   from: string | null
   to: string | null

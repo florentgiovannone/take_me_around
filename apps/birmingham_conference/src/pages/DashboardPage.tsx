@@ -27,6 +27,8 @@ import {
   PACK_REGISTRATION_PATH,
   adminScanLabel,
   applyContactPrefill,
+  DASHBOARD_EARLIEST_UTC_DAY,
+  dashboardDayRange,
   filterLogsByUtcDay,
   latestConfirmedMacdRegistration,
   macdPackNumbersNewestFirst,
@@ -125,13 +127,13 @@ export default function DashboardPage({
   const [sent, setSent] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [contactOpen, setContactOpen] = useState(false)
-  const [fromDay, setFromDay] = useState<string | null>(() => todayUtcDayKey())
+  const [fromDay, setFromDay] = useState<string | null>(DASHBOARD_EARLIEST_UTC_DAY)
   const [toDay, setToDay] = useState<string | null>(() => todayUtcDayKey())
   const contactRef = useRef<HTMLElement>(null)
   const contactPrefillAppliedRef = useRef(false)
   const packLookupInFlightRef = useRef(new Set<string>())
   const visibleLogs = useMemo(
-    () => filterLogsByUtcDay(logs, { from: fromDay, to: toDay }),
+    () => filterLogsByUtcDay(logs, dashboardDayRange({ from: fromDay, to: toDay })),
     [logs, fromDay, toDay]
   )
   const macdPackKey = macdPackNumbersNewestFirst(visibleLogs).join(",")
@@ -298,8 +300,12 @@ export default function DashboardPage({
                 id="birmingham-day-filter-from"
                 type="date"
                 value={fromDay ?? ""}
+                min={DASHBOARD_EARLIEST_UTC_DAY}
                 max={toDay ?? todayUtcDayKey()}
-                onChange={(event) => setFromDay(event.target.value || null)}
+                onChange={(event) => {
+                  const value = event.target.value
+                  setFromDay(value && value < DASHBOARD_EARLIEST_UTC_DAY ? DASHBOARD_EARLIEST_UTC_DAY : value || null)
+                }}
               />
             </label>
             <label htmlFor="birmingham-day-filter-to">
@@ -308,9 +314,16 @@ export default function DashboardPage({
                 id="birmingham-day-filter-to"
                 type="date"
                 value={toDay ?? ""}
-                min={fromDay ?? undefined}
+                min={DASHBOARD_EARLIEST_UTC_DAY}
                 max={todayUtcDayKey()}
-                onChange={(event) => setToDay(event.target.value || null)}
+                onChange={(event) => {
+                  const value = event.target.value
+                  setToDay(
+                    value && value < DASHBOARD_EARLIEST_UTC_DAY
+                      ? DASHBOARD_EARLIEST_UTC_DAY
+                      : value || null
+                  )
+                }}
               />
             </label>
             {fromDay || toDay ? (

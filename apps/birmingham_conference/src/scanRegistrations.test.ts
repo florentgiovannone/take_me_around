@@ -4,6 +4,8 @@ import {
   ADMIN_REGISTRATIONS_PATH,
   PACK_REGISTRATION_PATH,
   adminScanLabel,
+  DASHBOARD_EARLIEST_UTC_DAY,
+  dashboardDayRange,
   filterLogsByUtcDay,
   macdPackNumbersNewestFirst,
   applyContactPrefill,
@@ -348,6 +350,33 @@ describe("filterLogsByUtcDay", () => {
 
   it("returns every log when no range is selected", () => {
     expect(filterLogsByUtcDay([first, second], { from: null, to: null })).toEqual([first, second])
+  })
+
+  it("drops scans before 11 November when the dashboard range is applied", () => {
+    const opening = redirect({
+      int_id: 11,
+      text_name: "MACD011",
+      dtm_timestamp: "2026-11-11T00:00:00.000Z",
+    })
+    const dayBefore = redirect({
+      int_id: 10,
+      text_name: "MACD010",
+      dtm_timestamp: "2026-11-10T23:59:00.000Z",
+    })
+    expect(DASHBOARD_EARLIEST_UTC_DAY).toBe("2026-11-11")
+    expect(dashboardDayRange({ from: null, to: null })).toEqual({
+      from: "2026-11-11",
+      to: null,
+    })
+    expect(dashboardDayRange({ from: "2026-10-01", to: "2026-12-09" })).toEqual({
+      from: "2026-11-11",
+      to: "2026-12-09",
+    })
+    expect(
+      filterLogsByUtcDay([opening, dayBefore, first], dashboardDayRange({ from: null, to: null })).map(
+        (log) => log.int_id
+      )
+    ).toEqual([11])
   })
 })
 
