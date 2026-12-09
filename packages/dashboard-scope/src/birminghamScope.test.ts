@@ -39,19 +39,19 @@ const star = {
 
 describe("birmingham_conference scope", () => {
   it("is labelled and stays out of the combined dashboards", () => {
-    expect(scopeLabel("birmingham_conference")).toBe("TMA Museums & Galleries Demonstrations")
-    expect(scopeSubtitle("birmingham_conference")).toBe("Live demonstration activity")
+    expect(scopeLabel("birmingham_conference")).toBe("TMA Museums & Galleries Demonstrator")
+    expect(scopeSubtitle("birmingham_conference")).toBe("Live activity")
     expect(scopeDomainHint("birmingham_conference")).toBe(
       "takemearound.gallery + takemearound.museum"
     )
-    expect(scopeBadgeLabel("birmingham_conference")).toBe("TMA Museums & Galleries Demonstrations")
-    expect(scopeOptionLabel("birmingham_conference")).toBe("TMA Museums & Galleries Demonstrations")
+    expect(scopeBadgeLabel("birmingham_conference")).toBe("TMA Museums & Galleries Demonstrator")
+    expect(scopeOptionLabel("birmingham_conference")).toBe("TMA Museums & Galleries Demonstrator")
     expect(PICKABLE_SITE_IDS).not.toContain("birmingham_conference")
     expect(PROJECT_DASHBOARD_SCOPES).not.toContain("birmingham_conference_admin")
   })
 
-  it("counts two public artworks and hides MAC serials that are not artwork urls", () => {
-    expect(trackedArtworkCount("birmingham_conference")).toBe(2)
+  it("counts six public artworks and hides MAC serials that are not artwork urls", () => {
+    expect(trackedArtworkCount("birmingham_conference")).toBe(6)
     expect(trackedArtworkCount("birmingham_conference", [
       {
         ...star,
@@ -59,7 +59,7 @@ describe("birmingham_conference scope", () => {
         text_name: "MACD001",
         txt_message: "https://example.com/macd",
       },
-    ])).toBe(2)
+    ])).toBe(6)
     expect(trackedArtworkCount("birmingham_conference", [
       {
         ...star,
@@ -73,16 +73,16 @@ describe("birmingham_conference scope", () => {
         text_name: "MACF001",
         txt_message: "https://example.com/macf",
       },
-    ])).toBe(2)
-    expect(trackedScansMeta("birmingham_conference")).toBe("tracked demonstration scans")
-    expect(trackedLinksMeta("birmingham_conference")).toBe("of 2 tracked conference artworks")
+    ])).toBe(6)
+    expect(trackedScansMeta("birmingham_conference")).toBe("tracked scans")
+    expect(trackedLinksMeta("birmingham_conference")).toBe("of 6 tracked artworks")
     expect(trackedScansAcrossMeta("birmingham_conference")).toBe(
-      "across the two conference artworks"
+      "across the 6 artworks"
     )
-    expect(sarTimelineDomainLabel("birmingham_conference")).toBe("TMA Museums & Galleries Demonstrations")
-    expect(sarTimelineDomainSuffix("birmingham_conference")).toBe("TMA Museums & Galleries Demonstrations")
+    expect(sarTimelineDomainLabel("birmingham_conference")).toBe("TMA Museums & Galleries Demonstrator")
+    expect(sarTimelineDomainSuffix("birmingham_conference")).toBe("TMA Museums & Galleries Demonstrator")
     expect(emptyActivityMessage("birmingham_conference")).toBe(
-      "No demonstration scans yet."
+      "No scans yet."
     )
     const macd = {
       ...star,
@@ -119,7 +119,7 @@ describe("birmingham_conference scope", () => {
 
 describe("birmingham_conference_admin scope", () => {
   it("is labelled as the admin dashboard and stays out of the operator switcher", () => {
-    expect(scopeLabel("birmingham_conference_admin")).toBe("TMA Museums & Galleries Demonstrations · Admin")
+    expect(scopeLabel("birmingham_conference_admin")).toBe("TMA Museums & Galleries Demonstrator · Admin")
     expect(scopeSubtitle("birmingham_conference_admin")).toBe(
       "Live tag activity"
     )
@@ -127,10 +127,10 @@ describe("birmingham_conference_admin scope", () => {
       "takemearound.gallery + takemearound.museum"
     )
     expect(scopeBadgeLabel("birmingham_conference_admin")).toBe(
-      "TMA Museums & Galleries Demonstrations · Admin"
+      "TMA Museums & Galleries Demonstrator · Admin"
     )
     expect(scopeOptionLabel("birmingham_conference_admin")).toBe(
-      "TMA Museums & Galleries Demonstrations · Admin"
+      "TMA Museums & Galleries Demonstrator · Admin"
     )
     expect(PICKABLE_SITE_IDS).not.toContain("birmingham_conference_admin")
     expect(PROJECT_DASHBOARD_SCOPES).not.toContain("birmingham_conference_admin")
@@ -158,7 +158,7 @@ describe("birmingham_conference_admin scope", () => {
     expect(trackedArtworkCount("birmingham_conference_admin")).toBe(0)
     expect(trackedArtworkCount("birmingham_conference_admin", [star, macd, macf, taggedStar])).toBe(3)
     expect(trackedScansMeta("birmingham_conference_admin")).toBe(
-      "tracked demonstration tags"
+      "tracked tags"
     )
     expect(trackedLinksMeta("birmingham_conference_admin")).toBe(
       "of tracked MACD, MACF, MACTSOB, and MACTGB tags"
@@ -167,13 +167,13 @@ describe("birmingham_conference_admin scope", () => {
       "across MACD, MACF, MACTSOB, and MACTGB tags"
     )
     expect(sarTimelineDomainLabel("birmingham_conference_admin")).toBe(
-      "TMA Museums & Galleries Demonstrations · Admin"
+      "TMA Museums & Galleries Demonstrator · Admin"
     )
     expect(sarTimelineDomainSuffix("birmingham_conference_admin")).toBe(
-      "TMA Museums & Galleries Demonstrations · Admin"
+      "TMA Museums & Galleries Demonstrator · Admin"
     )
     expect(emptyActivityMessage("birmingham_conference_admin")).toBe(
-      "No demonstration tag scans yet."
+      "No tag scans yet."
     )
     expect(
       getScopedLogs([monaLisa, star, macd, macf, taggedStar], "birmingham_conference_admin").map(

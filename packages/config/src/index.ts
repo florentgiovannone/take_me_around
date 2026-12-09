@@ -310,6 +310,13 @@ export function isSouthwellMinsterTagName(name: string | null | undefined): bool
   return canonicalSouthwellMinsterTagName(name) !== null
 }
 
+const BIRMINGHAM_SLATE_SERIAL_RANGES: Record<string, { min: number; max: number }> = {
+  TSN: { min: 10, max: 14 },
+  TTOD: { min: 10, max: 14 },
+  LGAO: { min: 1, max: 5 },
+  CH: { min: 1, max: 5 },
+}
+
 export function canonicalBirminghamTagName(
   name: string | null | undefined
 ): string | null {
@@ -317,11 +324,19 @@ export function canonicalBirminghamTagName(
   const trimmed = name.trim()
   if (trimmed.startsWith("{") || trimmed.startsWith("[")) return null
   const compact = compactTagToken(trimmed)
-  const match = compact.match(/^(MACTSOB|MACTGB|MACD|MACF)(\d{1,6})$/)
-  if (!match) return null
-  const serial = serialNumber(match[2])
-  if (serial == null) return null
-  return `${match[1]}${padTagNumber(serial)}`
+  const macMatch = compact.match(/^(MACTSOB|MACTGB|MACD|MACF)(\d{1,6})$/)
+  if (macMatch) {
+    const serial = serialNumber(macMatch[2])
+    if (serial == null) return null
+    return `${macMatch[1]}${padTagNumber(serial)}`
+  }
+  const slateMatch = compact.match(/^(TTOD|LGAO|TSN|CH)(\d{1,6})$/)
+  if (!slateMatch) return null
+  const prefix = slateMatch[1]
+  const serial = serialNumber(slateMatch[2])
+  const range = BIRMINGHAM_SLATE_SERIAL_RANGES[prefix]
+  if (serial == null || !range || serial < range.min || serial > range.max) return null
+  return `${prefix}${padTagNumber(serial)}`
 }
 
 /** Tags owned by demo, church, or Birmingham (MACD / MACF / MACTSOB / MACTGB) dashboards. */
@@ -353,8 +368,8 @@ export function scopeLabel(scope: SiteScope): string {
   if (scope === "yesterday_forever") return "Yesterday Forever"
   if (scope === "frieze_gallery") return "Frieze Gallery"
   if (scope === "sevendials") return "Seven Dials"
-  if (scope === "birmingham_conference") return "TMA Museums & Galleries Demonstrations"
-  if (scope === "birmingham_conference_admin") return "TMA Museums & Galleries Demonstrations · Admin"
+  if (scope === "birmingham_conference") return "TMA Museums & Galleries Demonstrator"
+  if (scope === "birmingham_conference_admin") return "TMA Museums & Galleries Demonstrator · Admin"
   return SITE_META[scope].label
 }
 
@@ -373,7 +388,7 @@ export function scopeSubtitle(scope: SiteScope): string {
   if (scope === "arkin") {
     return `Live ${SITE_META.arkin.label} activity`
   }
-  if (scope === "birmingham_conference") return "Live demonstration activity"
+  if (scope === "birmingham_conference") return "Live activity"
   if (scope === "birmingham_conference_admin") {
     return "Live tag activity"
   }
@@ -408,8 +423,8 @@ export function scopeBadgeLabel(scope: SiteScope): string {
   if (scope === "yesterday_forever") return "Yesterday Forever"
   if (scope === "frieze_gallery") return "Frieze Gallery"
   if (scope === "sevendials") return "Seven Dials"
-  if (scope === "birmingham_conference") return "TMA Museums & Galleries Demonstrations"
-  if (scope === "birmingham_conference_admin") return "TMA Museums & Galleries Demonstrations · Admin"
+  if (scope === "birmingham_conference") return "TMA Museums & Galleries Demonstrator"
+  if (scope === "birmingham_conference_admin") return "TMA Museums & Galleries Demonstrator · Admin"
   return SITE_META[scope].domainLabel
 }
 
@@ -426,7 +441,7 @@ export function scopeOptionLabel(scope: SiteScope, _combinedSiteIds: SiteId[] = 
   if (scope === "yesterday_forever") return "Yesterday Forever"
   if (scope === "frieze_gallery") return "Frieze Gallery"
   if (scope === "sevendials") return "Seven Dials"
-  if (scope === "birmingham_conference") return "TMA Museums & Galleries Demonstrations"
-  if (scope === "birmingham_conference_admin") return "TMA Museums & Galleries Demonstrations · Admin"
+  if (scope === "birmingham_conference") return "TMA Museums & Galleries Demonstrator"
+  if (scope === "birmingham_conference_admin") return "TMA Museums & Galleries Demonstrator · Admin"
   return `${SITE_META[scope].label} (${SITE_META[scope].domainLabel})`
 }

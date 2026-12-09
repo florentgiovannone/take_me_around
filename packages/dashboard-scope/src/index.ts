@@ -175,7 +175,7 @@ export function buildActivityVisitDetails(
   } else if (birminghamViewForScope(scope)) {
     const group = birminghamGroup(log, "public")
     details =
-      group?.title === "The Golden Boys"
+      group?.title === "The Golden Boys" || group?.title === "The Temple of Dendur"
         ? museum.buildActivityVisitDetails(log)
         : gallery.buildActivityVisitDetails(log)
   } else {
@@ -227,8 +227,8 @@ export function trackedArtworkCount(scope: SiteScope, logs: PoiseLog[] = []): nu
 }
 
 export function trackedScansMeta(scope: SiteScope): string {
-  if (scope === "birmingham_conference") return "tracked demonstration scans"
-  if (scope === "birmingham_conference_admin") return "tracked demonstration tags"
+  if (scope === "birmingham_conference") return "tracked scans"
+  if (scope === "birmingham_conference_admin") return "tracked tags"
   if (scope === "gallery") return "tracked .gallery scans"
   if (scope === "arkin") return "tracked Arkın scans"
   if (scope === "museum") return "tracked .museum scans"
@@ -249,7 +249,7 @@ export function trackedScansMeta(scope: SiteScope): string {
 
 export function trackedLinksMeta(scope: SiteScope): string {
   const count = trackedArtworkCount(scope)
-  if (scope === "birmingham_conference") return "of 2 tracked conference artworks"
+  if (scope === "birmingham_conference") return `of ${count} tracked artworks`
   if (scope === "birmingham_conference_admin") {
     return "of tracked MACD, MACF, MACTSOB, and MACTGB tags"
   }
@@ -274,7 +274,7 @@ export function trackedLinksMeta(scope: SiteScope): string {
 }
 
 export function trackedScansAcrossMeta(scope: SiteScope): string {
-  if (scope === "birmingham_conference") return "across the two conference artworks"
+  if (scope === "birmingham_conference") return `across the ${trackedArtworkCount(scope)} artworks`
   if (scope === "birmingham_conference_admin") {
     return "across MACD, MACF, MACTSOB, and MACTGB tags"
   }
@@ -356,9 +356,9 @@ function keepTodayScanGroups<T extends { scans: PoiseLog[] }>(groups: T[]): T[] 
 }
 
 export function emptyActivityMessage(scope: SiteScope): string {
-  if (scope === "birmingham_conference") return "No demonstration scans yet."
+  if (scope === "birmingham_conference") return "No scans yet."
   if (scope === "birmingham_conference_admin") {
-    return "No demonstration tag scans yet."
+    return "No tag scans yet."
   }
   if (scope === "gallery") return "No tracked .gallery activity found."
   if (scope === "arkin") return "No tracked Arkın activity found."

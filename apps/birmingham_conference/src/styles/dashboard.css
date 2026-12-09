@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Fraunces Dashboard";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/Fraunces-latin.woff2") format("woff2");
+}
+
 .tma-brand.tma-dashboard {
   --tma-brand: #0e2347;
   --tma-brand-dark: #09182f;
@@ -14,6 +22,7 @@
   background: #f4f0e8;
   color: #243044;
   font-family: "Outfit", "Avenir Next", sans-serif;
+  font-variation-settings: "WONK" 0;
   padding-bottom: 5.5rem;
 }
 
@@ -111,7 +120,7 @@
 
 .tma-brand .tma-dashboard-about-link-host {
   color: #0e2347;
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Fraunces Dashboard", Georgia, serif;
   font-weight: 560;
 }
 
@@ -177,7 +186,7 @@
 
 .tma-brand .tma-page-title.tma-main-dashboard-title {
   color: #f7f3ea;
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Fraunces Dashboard", Georgia, serif;
   font-weight: 460;
 }
 
@@ -288,7 +297,7 @@
 .tma-brand .tma-analytics-card h2 {
   margin: 0;
   color: #0e2347;
-  font-family: "Fraunces", Georgia, serif;
+  font-family: "Fraunces Dashboard", Georgia, serif;
   font-weight: 560;
 }
 

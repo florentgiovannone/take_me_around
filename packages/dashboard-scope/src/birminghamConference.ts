@@ -22,6 +22,41 @@ const ARTWORKS = [
   },
 ] as const
 
+const SLATE_ARTWORKS = [
+  {
+    slug: "the-starry-night",
+    host: "takemearound.gallery",
+    path: "/the-starry-night",
+    title: "The Starry Night",
+    dashboardTitle: "The Starry Night",
+    domainLabel: ".gallery",
+  },
+  {
+    slug: "the-temple-of-dendur",
+    host: "takemearound.museum",
+    path: "/the-temple-of-dendur",
+    title: "The Temple of Dendur",
+    dashboardTitle: "The Temple of Dendur",
+    domainLabel: ".museum",
+  },
+  {
+    slug: "officer-and-laughing-girl",
+    host: "takemearound.gallery",
+    path: "/officer-and-laughing-girl",
+    title: "Officer and Laughing Girl",
+    dashboardTitle: "Officer and Laughing Girl",
+    domainLabel: ".gallery",
+  },
+  {
+    slug: "composition-8",
+    host: "takemearound.gallery",
+    path: "/composition-8",
+    title: "Composition 8",
+    dashboardTitle: "Composition 8",
+    domainLabel: ".gallery",
+  },
+] as const
+
 export type BirminghamDashboardView = "public" | "admin"
 
 export function birminghamViewForScope(scope: SiteScope): BirminghamDashboardView | null {
@@ -30,7 +65,10 @@ export function birminghamViewForScope(scope: SiteScope): BirminghamDashboardVie
   return null
 }
 
+type ArtworkSpec = (typeof ARTWORKS)[number] | (typeof SLATE_ARTWORKS)[number]
+
 export type BirminghamConferenceArtwork = (typeof ARTWORKS)[number] & { url: string }
+export type BirminghamDashboardArtwork = ArtworkSpec & { url: string }
 
 export const BIRMINGHAM_CONFERENCE_ARTWORKS: BirminghamConferenceArtwork[] = ARTWORKS.map(
   (artwork) => ({
@@ -38,6 +76,14 @@ export const BIRMINGHAM_CONFERENCE_ARTWORKS: BirminghamConferenceArtwork[] = ART
     url: `https://${artwork.host}${artwork.path}`,
   })
 )
+
+export const BIRMINGHAM_DASHBOARD_ARTWORKS: BirminghamDashboardArtwork[] = [
+  ...BIRMINGHAM_CONFERENCE_ARTWORKS,
+  ...SLATE_ARTWORKS.map((artwork) => ({
+    ...artwork,
+    url: `https://${artwork.host}${artwork.path}`,
+  })),
+]
 
 export function matchBirminghamConferenceArtwork(
   message: string | null | undefined
@@ -66,13 +112,17 @@ function birminghamLink(log: PoiseLog, fallback: string): string {
   return fallback
 }
 
-function artworkGroup(artwork: BirminghamConferenceArtwork) {
+function artworkGroup(artwork: BirminghamDashboardArtwork) {
   return { title: artwork.dashboardTitle, path: artwork.path, url: artwork.url }
 }
 
-function artworkForTag(code: string): BirminghamConferenceArtwork | null {
-  if (code.startsWith("MACTSOB")) return BIRMINGHAM_CONFERENCE_ARTWORKS[0] ?? null
-  if (code.startsWith("MACTGB")) return BIRMINGHAM_CONFERENCE_ARTWORKS[1] ?? null
+function artworkForTag(code: string): BirminghamDashboardArtwork | null {
+  if (code.startsWith("MACTSOB")) return BIRMINGHAM_DASHBOARD_ARTWORKS[0] ?? null
+  if (code.startsWith("MACTGB")) return BIRMINGHAM_DASHBOARD_ARTWORKS[1] ?? null
+  if (code.startsWith("TSN")) return BIRMINGHAM_DASHBOARD_ARTWORKS[2] ?? null
+  if (code.startsWith("TTOD")) return BIRMINGHAM_DASHBOARD_ARTWORKS[3] ?? null
+  if (code.startsWith("LGAO")) return BIRMINGHAM_DASHBOARD_ARTWORKS[4] ?? null
+  if (code.startsWith("CH")) return BIRMINGHAM_DASHBOARD_ARTWORKS[5] ?? null
   return null
 }
 
@@ -128,7 +178,7 @@ export function countBirminghamTrackedItems(
   logs: PoiseLog[] = [],
   view: BirminghamDashboardView = "public"
 ): number {
-  if (view === "public") return 2
+  if (view === "public") return BIRMINGHAM_DASHBOARD_ARTWORKS.length
   return distinctBirminghamBdCodes(getBirminghamConferenceLogs(logs, view)).length
 }
 
@@ -266,7 +316,7 @@ export function buildBirminghamTrackedArtworkScanGroups(
       }
     })
   }
-  return BIRMINGHAM_CONFERENCE_ARTWORKS.map((artwork) => ({
+  return BIRMINGHAM_DASHBOARD_ARTWORKS.map((artwork) => ({
     title: artwork.dashboardTitle,
     path: artwork.path,
     url: artwork.url,

@@ -90,7 +90,7 @@ export function loginPageHtml(error = ""): string {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Admin dashboard | TMA Museums & Galleries Demonstrations</title>
+  <title>Admin dashboard | TMA Museums & Galleries Demonstrator</title>
   <style>
     :root { color-scheme: light; }
     body {
@@ -159,7 +159,7 @@ export function loginPageHtml(error = ""): string {
 <body>
   <main>
     <p class="eyebrow">Take Me Around · Analytics</p>
-    <h1>TMA Museums & Galleries Demonstrations · Admin</h1>
+    <h1>TMA Museums & Galleries Demonstrator · Admin</h1>
     ${errorMarkup}
     <form method="post" action="/admindashboard">
       <label>
