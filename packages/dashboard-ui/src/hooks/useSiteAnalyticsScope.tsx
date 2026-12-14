@@ -109,6 +109,13 @@ export function useDashboardCopy(): DashboardCopy {
         artwork: portuguese ? "Folheto" : "Leaflet",
       }
     }
+    if (scope === "birmingham_conference" || scope === "birmingham_conference_admin") {
+      return {
+        ...copy,
+        artworks: "Tags",
+        artwork: "Tag",
+      }
+    }
     return copy
   }, [scope, locale, copy])
 }

@@ -86,7 +86,9 @@ export default function DashboardCountsPanel({ logs }: DashboardCountsPanelProps
         <div className="tma-analytics-card-header">
           <h2>{copy.linkScanCounts}</h2>
           <span className="tma-dashboard-count-pill">
-            {copy.links(linkCount)}
+            {siteScope === "birmingham_conference"
+              ? `${formatNumber(linkCount)} ${linkCount === 1 ? "tag" : "tags"}`
+              : copy.links(linkCount)}
           </span>
         </div>
 

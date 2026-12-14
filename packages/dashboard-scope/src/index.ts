@@ -249,7 +249,7 @@ export function trackedScansMeta(scope: SiteScope): string {
 
 export function trackedLinksMeta(scope: SiteScope): string {
   const count = trackedArtworkCount(scope)
-  if (scope === "birmingham_conference") return `of ${count} tracked artworks`
+  if (scope === "birmingham_conference") return `of ${count} tracked tags`
   if (scope === "birmingham_conference_admin") {
     return "of tracked MACD, MACF, MACTSOB, and MACTGB tags"
   }
@@ -274,7 +274,7 @@ export function trackedLinksMeta(scope: SiteScope): string {
 }
 
 export function trackedScansAcrossMeta(scope: SiteScope): string {
-  if (scope === "birmingham_conference") return `across the ${trackedArtworkCount(scope)} artworks`
+  if (scope === "birmingham_conference") return `across the ${trackedArtworkCount(scope)} tags`
   if (scope === "birmingham_conference_admin") {
     return "across MACD, MACF, MACTSOB, and MACTGB tags"
   }

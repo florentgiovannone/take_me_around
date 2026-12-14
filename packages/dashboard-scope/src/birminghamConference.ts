@@ -85,6 +85,45 @@ export const BIRMINGHAM_DASHBOARD_ARTWORKS: BirminghamDashboardArtwork[] = [
   })),
 ]
 
+const PUBLIC_SLATE_TAG_SPECS = [
+  { prefix: "TSN", min: 10, max: 14, artworkIndex: 2 },
+  { prefix: "TTOD", min: 10, max: 14, artworkIndex: 3 },
+  { prefix: "OALG", min: 1, max: 5, artworkIndex: 4 },
+  { prefix: "CH", min: 1, max: 5, artworkIndex: 5 },
+] as const
+
+type PublicSlateTag = {
+  code: string
+  artwork: BirminghamDashboardArtwork
+}
+
+function padSlateSerial(serial: number) {
+  return String(serial).padStart(3, "0")
+}
+
+export const BIRMINGHAM_PUBLIC_SLATE_TAGS: PublicSlateTag[] = PUBLIC_SLATE_TAG_SPECS.flatMap(
+  (spec) =>
+    Array.from({ length: spec.max - spec.min + 1 }, (_, offset) => {
+      const serial = spec.min + offset
+      const artwork = BIRMINGHAM_DASHBOARD_ARTWORKS[spec.artworkIndex]
+      if (!artwork) throw new Error(`Missing Birmingham artwork at index ${spec.artworkIndex}`)
+      return { code: `${spec.prefix}${padSlateSerial(serial)}`, artwork }
+    })
+)
+
+function publicSlateTitle(tag: PublicSlateTag) {
+  return `${tag.code} · ${tag.artwork.dashboardTitle}`
+}
+
+function publicSlateCode(code: string) {
+  if (code.startsWith("LGAO")) return `OALG${code.slice("LGAO".length)}`
+  return code
+}
+
+function publicSlateTagForCode(code: string): PublicSlateTag | null {
+  return BIRMINGHAM_PUBLIC_SLATE_TAGS.find((tag) => tag.code === publicSlateCode(code)) ?? null
+}
+
 export function matchBirminghamConferenceArtwork(
   message: string | null | undefined
 ): BirminghamConferenceArtwork | null {
@@ -121,7 +160,7 @@ function artworkForTag(code: string): BirminghamDashboardArtwork | null {
   if (code.startsWith("MACTGB")) return BIRMINGHAM_DASHBOARD_ARTWORKS[1] ?? null
   if (code.startsWith("TSN")) return BIRMINGHAM_DASHBOARD_ARTWORKS[2] ?? null
   if (code.startsWith("TTOD")) return BIRMINGHAM_DASHBOARD_ARTWORKS[3] ?? null
-  if (code.startsWith("LGAO")) return BIRMINGHAM_DASHBOARD_ARTWORKS[4] ?? null
+  if (code.startsWith("LGAO") || code.startsWith("OALG")) return BIRMINGHAM_DASHBOARD_ARTWORKS[4] ?? null
   if (code.startsWith("CH")) return BIRMINGHAM_DASHBOARD_ARTWORKS[5] ?? null
   return null
 }
@@ -134,6 +173,14 @@ export function birminghamGroup(
   if (view === "admin") {
     if (!code) return null
     return { title: code, path: `/${code.toLowerCase()}`, url: birminghamLink(log, code) }
+  }
+  const slate = code ? publicSlateTagForCode(code) : null
+  if (slate) {
+    return {
+      title: publicSlateTitle(slate),
+      path: `/${slate.code.toLowerCase()}`,
+      url: slate.artwork.url,
+    }
   }
   const taggedArtwork = code ? artworkForTag(code) : null
   if (taggedArtwork) return artworkGroup(taggedArtwork)
@@ -178,7 +225,7 @@ export function countBirminghamTrackedItems(
   logs: PoiseLog[] = [],
   view: BirminghamDashboardView = "public"
 ): number {
-  if (view === "public") return BIRMINGHAM_DASHBOARD_ARTWORKS.length
+  if (view === "public") return BIRMINGHAM_PUBLIC_SLATE_TAGS.length
   return distinctBirminghamBdCodes(getBirminghamConferenceLogs(logs, view)).length
 }
 
@@ -316,12 +363,12 @@ export function buildBirminghamTrackedArtworkScanGroups(
       }
     })
   }
-  return BIRMINGHAM_DASHBOARD_ARTWORKS.map((artwork) => ({
-    title: artwork.dashboardTitle,
-    path: artwork.path,
-    url: artwork.url,
+  return BIRMINGHAM_PUBLIC_SLATE_TAGS.map((tag) => ({
+    title: publicSlateTitle(tag),
+    path: `/${tag.code.toLowerCase()}`,
+    url: tag.artwork.url,
     scans: redirected
-      .filter((log) => birminghamGroup(log, view)?.title === artwork.dashboardTitle)
+      .filter((log) => publicSlateCode(birminghamCodeFromLog(log) ?? "") === tag.code)
       .sort((a, b) => timestampMs(b.dtm_timestamp) - timestampMs(a.dtm_timestamp)),
   })).sort((a, b) => b.scans.length - a.scans.length)
 }

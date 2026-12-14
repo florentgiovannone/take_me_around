@@ -18,6 +18,20 @@ import {
 const star = BIRMINGHAM_CONFERENCE_ARTWORKS[0]
 const golden = BIRMINGHAM_CONFERENCE_ARTWORKS[1]
 
+function publicSlateTagTitles() {
+  const series = (prefix: string, from: number, to: number, artwork: string) =>
+    Array.from({ length: to - from + 1 }, (_, index) => {
+      const code = `${prefix}${String(from + index).padStart(3, "0")}`
+      return `${code} · ${artwork}`
+    })
+  return [
+    ...series("TSN", 10, 14, "The Starry Night"),
+    ...series("TTOD", 10, 14, "The Temple of Dendur"),
+    ...series("OALG", 1, 5, "Officer and Laughing Girl"),
+    ...series("CH", 1, 5, "Composition 8"),
+  ]
+}
+
 function log(id: number, message: string, name = "tag") {
   return {
     int_id: id,
@@ -96,6 +110,9 @@ describe("canonicalBirminghamTagName", () => {
     expect(canonicalBirminghamTagName("LGAO001")).toBe("LGAO001")
     expect(canonicalBirminghamTagName("lgao 005")).toBe("LGAO005")
     expect(canonicalBirminghamTagName("LGAO-3")).toBe("LGAO003")
+    expect(canonicalBirminghamTagName("OALG0001")).toBe("OALG001")
+    expect(canonicalBirminghamTagName("OALG005")).toBe("OALG005")
+    expect(canonicalBirminghamTagName("oalg-3")).toBe("OALG003")
     expect(canonicalBirminghamTagName("CH001")).toBe("CH001")
     expect(canonicalBirminghamTagName("ch 005")).toBe("CH005")
     expect(canonicalBirminghamTagName("CH-4")).toBe("CH004")
@@ -105,9 +122,12 @@ describe("canonicalBirminghamTagName", () => {
     expect(canonicalBirminghamTagName("TTOD009")).toBeNull()
     expect(canonicalBirminghamTagName("TTOD015")).toBeNull()
     expect(canonicalBirminghamTagName("LGAO006")).toBeNull()
+    expect(canonicalBirminghamTagName("OALG0006")).toBeNull()
+    expect(canonicalBirminghamTagName("OALG006")).toBeNull()
     expect(canonicalBirminghamTagName("CH006")).toBeNull()
 
     expect(isReservedSiteTagName("LGAO001")).toBe(true)
+    expect(isReservedSiteTagName("OALG0001")).toBe(true)
     expect(isReservedSiteTagName("CH005")).toBe(true)
     expect(isReservedSiteTagName("LGAO006")).toBe(false)
     expect(isReservedSiteTagName("CH006")).toBe(false)
@@ -157,14 +177,9 @@ describe("birmingham conference urls", () => {
       golden.url,
       star.url,
     ])
-    expect(buildBirminghamTrackedArtworkScanGroups(logs).map((group) => group.title).sort()).toEqual([
-      "Composition 8",
-      "Officer and Laughing Girl",
-      "The Golden Boys",
-      "The Star of Betlehem",
-      "The Starry Night",
-      "The Temple of Dendur",
-    ])
+    expect(buildBirminghamTrackedArtworkScanGroups(logs).map((group) => group.title)).toEqual(
+      publicSlateTagTitles()
+    )
   })
 
   it("counts only conference redirects in overview, week, audience, and timeline", () => {
@@ -248,15 +263,12 @@ describe("birmingham public vs admin grouping", () => {
     expect(buildBirminghamActivityEntries(logs).map((entry) => entry.artworkTitle)).toEqual(
       Array(100).fill("The Star of Betlehem")
     )
-    expect(buildBirminghamTrackedArtworkScanGroups(logs).map((group) => group.title)).toEqual([
-      "The Star of Betlehem",
-      "The Golden Boys",
-      "The Starry Night",
-      "The Temple of Dendur",
-      "Officer and Laughing Girl",
-      "Composition 8",
-    ])
-    expect(buildBirminghamTrackedArtworkScanGroups(logs)[0]?.scans).toHaveLength(100)
+    expect(buildBirminghamTrackedArtworkScanGroups(logs).map((group) => group.title)).toEqual(
+      publicSlateTagTitles()
+    )
+    expect(buildBirminghamTrackedArtworkScanGroups(logs).every((group) => group.scans.length === 0)).toBe(
+      true
+    )
     expect(buildBirminghamOverviewAnalytics(logs).totalTaps).toBe(100)
     expect(buildBirminghamOverviewAnalytics(logs).activeTags).toBe(1)
     expect(buildBirminghamOverviewAnalytics(logs).topTagName).toBe("The Star of Betlehem")
@@ -295,14 +307,9 @@ describe("birmingham public vs admin grouping", () => {
       "The Golden Boys",
       "The Golden Boys",
     ])
-    expect(buildBirminghamTrackedArtworkScanGroups(logs).map((group) => group.title)).toEqual([
-      "The Star of Betlehem",
-      "The Golden Boys",
-      "The Starry Night",
-      "The Temple of Dendur",
-      "Officer and Laughing Girl",
-      "Composition 8",
-    ])
+    expect(buildBirminghamTrackedArtworkScanGroups(logs).map((group) => group.title)).toEqual(
+      publicSlateTagTitles()
+    )
     expect(buildBirminghamOverviewAnalytics(logs).totalTaps).toBe(4)
     expect(buildBirminghamOverviewAnalytics(logs).activeTags).toBe(2)
     expect(getGalleryLogs([logs[1]])).toEqual([])
@@ -354,10 +361,10 @@ describe("birmingham public vs admin grouping", () => {
     ]
     expect(getBirminghamConferenceLogs(logs).map((row) => row.int_id)).toEqual([1, 2, 3, 4])
     expect(buildBirminghamActivityEntries(logs).map((entry) => entry.artworkTitle)).toEqual([
-      "The Starry Night",
-      "The Temple of Dendur",
-      "Officer and Laughing Girl",
-      "Composition 8",
+      "TSN010 · The Starry Night",
+      "TTOD014 · The Temple of Dendur",
+      "OALG001 · Officer and Laughing Girl",
+      "CH005 · Composition 8",
     ])
     expect(buildBirminghamActivityEntries(logs).map((entry) => entry.link)).toEqual([
       "https://takemearound.gallery/the-starry-night",
@@ -372,8 +379,43 @@ describe("birmingham public vs admin grouping", () => {
       "LGAO001",
       "CH005",
     ])
+    expect(buildBirminghamTrackedArtworkScanGroups(logs).filter((group) => group.scans.length > 0).map((group) => group.title)).toEqual([
+      "TSN010 · The Starry Night",
+      "TTOD014 · The Temple of Dendur",
+      "OALG001 · Officer and Laughing Girl",
+      "CH005 · Composition 8",
+    ])
+    expect(buildBirminghamTrackedArtworkScanGroups(logs)).toHaveLength(20)
     expect(getGalleryLogs(logs.slice(0, 4))).toEqual([])
     expect(getMuseumLogs(logs.slice(0, 4))).toEqual([])
+  })
+
+  it("rolls OALG0001-OALG0005 into Officer and Laughing Girl", () => {
+    const logs = [
+      log(1, "https://takemearound.gallery/officer-and-laughing-girl", "OALG0001"),
+      log(2, "https://takemearound.gallery/officer-and-laughing-girl", "OALG005"),
+      log(3, "https://takemearound.gallery/officer-and-laughing-girl", "OALG0006"),
+    ]
+    expect(getBirminghamConferenceLogs(logs).map((row) => row.int_id)).toEqual([1, 2])
+    expect(buildBirminghamActivityEntries(logs).map((entry) => entry.artworkTitle)).toEqual([
+      "OALG001 · Officer and Laughing Girl",
+      "OALG005 · Officer and Laughing Girl",
+    ])
+    expect(buildBirminghamActivityEntries(logs).map((entry) => entry.link)).toEqual([
+      "https://takemearound.gallery/officer-and-laughing-girl",
+      "https://takemearound.gallery/officer-and-laughing-girl",
+    ])
+    expect(buildBirminghamActivityEntries(logs, "admin").map((entry) => entry.artworkTitle)).toEqual([
+      "OALG001",
+      "OALG005",
+    ])
+    expect(
+      buildBirminghamTrackedArtworkScanGroups(logs)
+        .filter((group) => group.scans.length > 0)
+        .map((group) => group.title)
+    ).toEqual(["OALG001 · Officer and Laughing Girl", "OALG005 · Officer and Laughing Girl"])
+    expect(buildBirminghamTrackedArtworkScanGroups(logs)).toHaveLength(20)
+    expect(getGalleryLogs(logs.slice(0, 2))).toEqual([])
   })
 })
 
