@@ -2,14 +2,12 @@ import { useEffect } from "react"
 import { Link } from "react-router-dom"
 import SectionAudio from "../components/SectionAudio"
 import SevenDialsRoundel from "../components/SevenDialsRoundel"
-import { plaques, type PlaquePerson } from "../plaques"
+import type { PlaquePerson } from "../plaques"
 
 export default function PlaquePage({ person }: { person: PlaquePerson }) {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior })
   }, [person.slug, person.tagCode])
-
-  const otherPlaque = plaques.find((item) => item.slug !== person.slug)
 
   return (
     <div className="sd-page">
@@ -204,35 +202,6 @@ export default function PlaquePage({ person }: { person: PlaquePerson }) {
             ))}
           </ul>
         </section>
-
-        <section className="sd-cross-nav" aria-label="Explore more Seven Dials plaques">
-          {otherPlaque && (
-            <div className="sd-cross-card">
-              <span className="sd-section-eyebrow">Next Seven Dials People&apos;s Plaque</span>
-              <h3>
-                {otherPlaque.name} ({otherPlaque.lifeDates})
-              </h3>
-              <p>
-                <strong>{otherPlaque.locationTitle}</strong> ({otherPlaque.plaqueDates}) —{" "}
-                {otherPlaque.role}
-              </p>
-              <Link to={`/${otherPlaque.slug}`} className="sd-btn sd-btn--primary">
-                Explore {otherPlaque.name} Plaque →
-              </Link>
-            </div>
-          )}
-          <div className="sd-cross-card sd-cross-card--alt">
-            <span className="sd-section-eyebrow">Live NFC Telemetry</span>
-            <h3>Seven Dials Trust Dashboard</h3>
-            <p>
-              View real-time NFC roundel scans, visitor activity, and plaque tap counts across Seven
-              Dials.
-            </p>
-            <Link to="/dashboard" className="sd-btn sd-btn--secondary">
-              Open Live Dashboard →
-            </Link>
-          </div>
-        </section>
       </main>
 
       <footer className="sd-footer">
@@ -247,8 +216,13 @@ export default function PlaquePage({ person }: { person: PlaquePerson }) {
             <a href={person.officialTrustUrl} target="_blank" rel="noopener noreferrer">
               Official Seven Dials Trust Page ↗
             </a>
-            <Link to="/allpages">All Pages</Link>
-            <Link to="/dashboard">Dashboard</Link>
+            <a
+              href="https://sevendials.com/support-us/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Support the Trust ↗
+            </a>
           </div>
         </div>
       </footer>

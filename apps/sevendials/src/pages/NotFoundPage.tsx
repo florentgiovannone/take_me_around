@@ -13,7 +13,7 @@ export default function NotFoundPage() {
             <h1>Plaque Not Found</h1>
             <p className="sd-standfirst">
               We couldn&apos;t find a Seven Dials Trust page at this address. Choose one of the
-              People&apos;s Plaques or open the live dashboard below.
+              People&apos;s Plaques below.
             </p>
             <div className="sd-home-actions">
               <Link to="/charles-boon" className="sd-btn sd-btn--primary">
@@ -21,9 +21,6 @@ export default function NotFoundPage() {
               </Link>
               <Link to="/brian-epstein" className="sd-btn sd-btn--primary">
                 Brian Epstein (1934–1967)
-              </Link>
-              <Link to="/dashboard" className="sd-btn sd-btn--outline-light">
-                Dashboard
               </Link>
             </div>
           </div>

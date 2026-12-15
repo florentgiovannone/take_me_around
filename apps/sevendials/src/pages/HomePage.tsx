@@ -34,9 +34,6 @@ export default function HomePage() {
               <Link to="/brian-epstein" className="sd-btn sd-btn--primary">
                 Brian Epstein (1934–1967)
               </Link>
-              <Link to="/dashboard" className="sd-btn sd-btn--outline-light">
-                Open Live Dashboard
-              </Link>
             </div>
           </div>
 
@@ -78,6 +75,26 @@ export default function HomePage() {
             </article>
           ))}
         </section>
+
+        <section className="sd-donate-section" aria-label="Support the Seven Dials Trust">
+          <div className="sd-cross-card sd-cross-card--alt sd-donate-card">
+            <span className="sd-section-eyebrow">Support the Seven Dials Trust</span>
+            <h3>Help Preserve Seven Dials</h3>
+            <p>
+              The Seven Dials Trust is a registered charity (No. 297350) dedicated to conserving
+              and celebrating the heritage of Seven Dials, Covent Garden.
+            </p>
+            <a
+              href="https://sevendials.com/support-us/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sd-btn sd-btn--donate"
+            >
+              You may like to give a small donation to the Trust to help it carry out its work (in
+              any currency)
+            </a>
+          </div>
+        </section>
       </main>
 
       <footer className="sd-footer">
@@ -89,8 +106,13 @@ export default function HomePage() {
           <div className="sd-footer-links">
             <Link to="/charles-boon">Charles Boon</Link>
             <Link to="/brian-epstein">Brian Epstein</Link>
-            <Link to="/allpages">All Pages</Link>
-            <Link to="/dashboard">Dashboard</Link>
+            <a
+              href="https://sevendials.com/support-us/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Support the Trust ↗
+            </a>
           </div>
         </div>
       </footer>
