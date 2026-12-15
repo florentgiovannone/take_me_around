@@ -25,10 +25,14 @@ function publicSlateTagTitles() {
       return `${code} · ${artwork}`
     })
   return [
+    ...series("MACTSOB", 1, 100, "The Star of Betlehem"),
+    ...series("MACTGB", 1, 100, "The Golden Boys"),
     ...series("TSN", 10, 14, "The Starry Night"),
     ...series("TTOD", 10, 14, "The Temple of Dendur"),
     ...series("OALG", 1, 5, "Officer and Laughing Girl"),
     ...series("CH", 1, 5, "Composition 8"),
+    "SD001 · Charles Boon (1877–1943)",
+    "SD002 · Brian Epstein (1934–1967)",
   ]
 }
 
@@ -116,6 +120,8 @@ describe("canonicalBirminghamTagName", () => {
     expect(canonicalBirminghamTagName("CH001")).toBe("CH001")
     expect(canonicalBirminghamTagName("ch 005")).toBe("CH005")
     expect(canonicalBirminghamTagName("CH-4")).toBe("CH004")
+    expect(canonicalBirminghamTagName("SD001")).toBe("SD001")
+    expect(canonicalBirminghamTagName("sd-2")).toBe("SD002")
 
     expect(canonicalBirminghamTagName("TSN009")).toBeNull()
     expect(canonicalBirminghamTagName("TSN015")).toBeNull()
@@ -125,10 +131,13 @@ describe("canonicalBirminghamTagName", () => {
     expect(canonicalBirminghamTagName("OALG0006")).toBeNull()
     expect(canonicalBirminghamTagName("OALG006")).toBeNull()
     expect(canonicalBirminghamTagName("CH006")).toBeNull()
+    expect(canonicalBirminghamTagName("SD003")).toBeNull()
 
     expect(isReservedSiteTagName("LGAO001")).toBe(true)
     expect(isReservedSiteTagName("OALG0001")).toBe(true)
     expect(isReservedSiteTagName("CH005")).toBe(true)
+    expect(isReservedSiteTagName("SD001")).toBe(true)
+    expect(isReservedSiteTagName("SD002")).toBe(true)
     expect(isReservedSiteTagName("LGAO006")).toBe(false)
     expect(isReservedSiteTagName("CH006")).toBe(false)
   })
@@ -255,23 +264,22 @@ describe("birmingham conference urls", () => {
 })
 
 describe("birmingham public vs admin grouping", () => {
-  it("rolls every MACTSOB serial into one public Star of Betlehem slate", () => {
+  it("lists each MACTSOB001-100 serial as The Star of Betlehem", () => {
     const logs = Array.from({ length: 100 }, (_, index) =>
       log(index + 1, "https://example.com/star", `MACTSOB${index + 1}`)
     )
+    const titles = publicSlateTagTitles()
     expect(getBirminghamConferenceLogs(logs).map((row) => row.int_id)).toHaveLength(100)
     expect(buildBirminghamActivityEntries(logs).map((entry) => entry.artworkTitle)).toEqual(
-      Array(100).fill("The Star of Betlehem")
+      titles.slice(0, 100)
     )
-    expect(buildBirminghamTrackedArtworkScanGroups(logs).map((group) => group.title)).toEqual(
-      publicSlateTagTitles()
-    )
-    expect(buildBirminghamTrackedArtworkScanGroups(logs).every((group) => group.scans.length === 0)).toBe(
-      true
-    )
+    const groups = buildBirminghamTrackedArtworkScanGroups(logs)
+    expect(groups.map((group) => group.title).slice(0, 100)).toEqual(titles.slice(0, 100))
+    expect(groups.slice(0, 100).every((group) => group.scans.length === 1)).toBe(true)
+    expect(groups.slice(100).every((group) => group.scans.length === 0)).toBe(true)
     expect(buildBirminghamOverviewAnalytics(logs).totalTaps).toBe(100)
-    expect(buildBirminghamOverviewAnalytics(logs).activeTags).toBe(1)
-    expect(buildBirminghamOverviewAnalytics(logs).topTagName).toBe("The Star of Betlehem")
+    expect(buildBirminghamOverviewAnalytics(logs).activeTags).toBe(100)
+    expect(buildBirminghamOverviewAnalytics(logs).topTagName).toBe("MACTSOB001 · The Star of Betlehem")
   })
 
   it("lists each MACTSOB serial on the admin dashboard", () => {
@@ -305,13 +313,14 @@ describe("birmingham public vs admin grouping", () => {
       "The Star of Betlehem",
       "The Star of Betlehem",
       "The Golden Boys",
-      "The Golden Boys",
+      "MACTGB001 · The Golden Boys",
     ])
-    expect(buildBirminghamTrackedArtworkScanGroups(logs).map((group) => group.title)).toEqual(
-      publicSlateTagTitles()
+    expect(buildBirminghamTrackedArtworkScanGroups(logs)[0]?.title).toBe(
+      "MACTGB001 · The Golden Boys"
     )
+    expect(buildBirminghamTrackedArtworkScanGroups(logs)[0]?.scans).toHaveLength(1)
     expect(buildBirminghamOverviewAnalytics(logs).totalTaps).toBe(4)
-    expect(buildBirminghamOverviewAnalytics(logs).activeTags).toBe(2)
+    expect(buildBirminghamOverviewAnalytics(logs).activeTags).toBe(3)
     expect(getGalleryLogs([logs[1]])).toEqual([])
     expect(getMuseumLogs([logs[1]])).toEqual([])
     expect(getGalleryLogs([logs[7]])).toEqual([])
@@ -385,7 +394,7 @@ describe("birmingham public vs admin grouping", () => {
       "OALG001 · Officer and Laughing Girl",
       "CH005 · Composition 8",
     ])
-    expect(buildBirminghamTrackedArtworkScanGroups(logs)).toHaveLength(20)
+    expect(buildBirminghamTrackedArtworkScanGroups(logs)).toHaveLength(222)
     expect(getGalleryLogs(logs.slice(0, 4))).toEqual([])
     expect(getMuseumLogs(logs.slice(0, 4))).toEqual([])
   })
@@ -414,7 +423,35 @@ describe("birmingham public vs admin grouping", () => {
         .filter((group) => group.scans.length > 0)
         .map((group) => group.title)
     ).toEqual(["OALG001 · Officer and Laughing Girl", "OALG005 · Officer and Laughing Girl"])
-    expect(buildBirminghamTrackedArtworkScanGroups(logs)).toHaveLength(20)
+    expect(buildBirminghamTrackedArtworkScanGroups(logs)).toHaveLength(222)
+    expect(getGalleryLogs(logs.slice(0, 2))).toEqual([])
+  })
+
+  it("lists SD001 and SD002 as Charles Boon and Brian Epstein", () => {
+    const logs = [
+      log(1, "https://seven-dials.netlify.app/charles-boon", "SD001"),
+      log(2, "https://requestabet.abeta.co.uk/?userID=abc&accessToken=secret", "sd-2"),
+      log(3, "https://seven-dials.netlify.app/charles-boon", "SD003"),
+    ]
+    expect(getBirminghamConferenceLogs(logs).map((row) => row.int_id)).toEqual([1, 2])
+    expect(buildBirminghamActivityEntries(logs).map((entry) => entry.artworkTitle)).toEqual([
+      "SD001 · Charles Boon (1877–1943)",
+      "SD002 · Brian Epstein (1934–1967)",
+    ])
+    expect(buildBirminghamActivityEntries(logs).map((entry) => entry.link)).toEqual([
+      "https://seven-dials.netlify.app/charles-boon",
+      "https://seven-dials.netlify.app/brian-epstein",
+    ])
+    expect(buildBirminghamActivityEntries(logs, "admin").map((entry) => entry.link)).toEqual([
+      "https://seven-dials.netlify.app/charles-boon",
+      "https://seven-dials.netlify.app/brian-epstein",
+    ])
+    expect(
+      buildBirminghamTrackedArtworkScanGroups(logs)
+        .filter((group) => group.scans.length > 0)
+        .map((group) => group.title)
+    ).toEqual(["SD001 · Charles Boon (1877–1943)", "SD002 · Brian Epstein (1934–1967)"])
+    expect(buildBirminghamTrackedArtworkScanGroups(logs)).toHaveLength(222)
     expect(getGalleryLogs(logs.slice(0, 2))).toEqual([])
   })
 })

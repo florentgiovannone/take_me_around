@@ -90,6 +90,13 @@ const SEVEN_DIALS_PATHS: Record<string, string> = {
   SD002: "/brian-epstein",
 }
 
+export const SEVEN_DIALS_PUBLIC_ORIGIN = "https://seven-dials.netlify.app"
+
+export function sevenDialsPublicUrl(code: string): string | null {
+  const path = SEVEN_DIALS_PATHS[code]
+  return path ? `${SEVEN_DIALS_PUBLIC_ORIGIN}${path}` : null
+}
+
 export function sevenDialsDisplayTitle(code: string): string {
   return SEVEN_DIALS_TITLES[code] ?? code
 }
@@ -246,8 +253,8 @@ function publicPvLink(message: string) {
 function linkFor(log: PoiseLog, code: string, prefix?: StorePrefix | null) {
   const message = log.txt_message?.trim() ?? ""
   if (prefix === "PV") return publicPvLink(message)
+  if (prefix === "SD") return sevenDialsPublicUrl(code) ?? message
   if (message.startsWith("/") || message.includes("://")) return message
-  if (prefix === "SD" && SEVEN_DIALS_PATHS[code]) return SEVEN_DIALS_PATHS[code]
   return code
 }
 
@@ -507,7 +514,9 @@ function createAnalytics(scope: StoreDashboardScope) {
         const artwork = artworkFor(code, prefix)
         return {
           ...artwork,
-          url: ordered[0] ? linkFor(ordered[0], code, prefix) : artwork.path,
+          url: ordered[0]
+            ? linkFor(ordered[0], code, prefix)
+            : (prefix === "SD" ? sevenDialsPublicUrl(code) : null) ?? artwork.path,
           scans: ordered,
         }
       })

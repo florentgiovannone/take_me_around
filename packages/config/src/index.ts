@@ -316,6 +316,7 @@ const BIRMINGHAM_SLATE_SERIAL_RANGES: Record<string, { min: number; max: number 
   LGAO: { min: 1, max: 5 },
   OALG: { min: 1, max: 5 },
   CH: { min: 1, max: 5 },
+  SD: { min: 1, max: 2 },
 }
 
 export function canonicalBirminghamTagName(
@@ -331,7 +332,7 @@ export function canonicalBirminghamTagName(
     if (serial == null) return null
     return `${macMatch[1]}${padTagNumber(serial)}`
   }
-  const slateMatch = compact.match(/^(TTOD|OALG|LGAO|TSN|CH)(\d{1,6})$/)
+  const slateMatch = compact.match(/^(TTOD|OALG|LGAO|TSN|SD|CH)(\d{1,6})$/)
   if (!slateMatch) return null
   const prefix = slateMatch[1]
   const serial = serialNumber(slateMatch[2])

@@ -50,8 +50,8 @@ describe("birmingham_conference scope", () => {
     expect(PROJECT_DASHBOARD_SCOPES).not.toContain("birmingham_conference_admin")
   })
 
-  it("counts twenty public slate tags and hides MAC serials that are not artwork urls", () => {
-    expect(trackedArtworkCount("birmingham_conference")).toBe(20)
+  it("counts the public slate tags and hides MAC serials that are not artwork urls", () => {
+    expect(trackedArtworkCount("birmingham_conference")).toBe(222)
     expect(trackedArtworkCount("birmingham_conference", [
       {
         ...star,
@@ -59,7 +59,7 @@ describe("birmingham_conference scope", () => {
         text_name: "MACD001",
         txt_message: "https://example.com/macd",
       },
-    ])).toBe(20)
+    ])).toBe(222)
     expect(trackedArtworkCount("birmingham_conference", [
       {
         ...star,
@@ -73,11 +73,11 @@ describe("birmingham_conference scope", () => {
         text_name: "MACF001",
         txt_message: "https://example.com/macf",
       },
-    ])).toBe(20)
+    ])).toBe(222)
     expect(trackedScansMeta("birmingham_conference")).toBe("tracked scans")
-    expect(trackedLinksMeta("birmingham_conference")).toBe("of 20 tracked tags")
+    expect(trackedLinksMeta("birmingham_conference")).toBe("of 222 tracked tags")
     expect(trackedScansAcrossMeta("birmingham_conference")).toBe(
-      "across the 20 tags"
+      "across the 222 tags"
     )
     expect(sarTimelineDomainLabel("birmingham_conference")).toBe("TMA Museums & Galleries Demonstrator")
     expect(sarTimelineDomainSuffix("birmingham_conference")).toBe("TMA Museums & Galleries Demonstrator")

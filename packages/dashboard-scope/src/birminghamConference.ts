@@ -1,3 +1,4 @@
+import { sevenDialsPublicUrl } from "@tma/analytics-store-codes"
 import { canonicalBirminghamTagName, type SiteScope } from "@tma/config"
 import * as gallery from "@tma/analytics-gallery"
 import * as museum from "@tma/analytics-museum"
@@ -86,6 +87,8 @@ export const BIRMINGHAM_DASHBOARD_ARTWORKS: BirminghamDashboardArtwork[] = [
 ]
 
 const PUBLIC_SLATE_TAG_SPECS = [
+  { prefix: "MACTSOB", min: 1, max: 100, artworkIndex: 0 },
+  { prefix: "MACTGB", min: 1, max: 100, artworkIndex: 1 },
   { prefix: "TSN", min: 10, max: 14, artworkIndex: 2 },
   { prefix: "TTOD", min: 10, max: 14, artworkIndex: 3 },
   { prefix: "OALG", min: 1, max: 5, artworkIndex: 4 },
@@ -94,22 +97,41 @@ const PUBLIC_SLATE_TAG_SPECS = [
 
 type PublicSlateTag = {
   code: string
-  artwork: BirminghamDashboardArtwork
+  artwork: { dashboardTitle: string; url: string }
 }
+
+const SEVEN_DIALS_PUBLIC_TAGS: PublicSlateTag[] = [
+  {
+    code: "SD001",
+    artwork: {
+      dashboardTitle: "Charles Boon (1877–1943)",
+      url: sevenDialsPublicUrl("SD001")!,
+    },
+  },
+  {
+    code: "SD002",
+    artwork: {
+      dashboardTitle: "Brian Epstein (1934–1967)",
+      url: sevenDialsPublicUrl("SD002")!,
+    },
+  },
+]
 
 function padSlateSerial(serial: number) {
   return String(serial).padStart(3, "0")
 }
 
-export const BIRMINGHAM_PUBLIC_SLATE_TAGS: PublicSlateTag[] = PUBLIC_SLATE_TAG_SPECS.flatMap(
-  (spec) =>
+export const BIRMINGHAM_PUBLIC_SLATE_TAGS: PublicSlateTag[] = [
+  ...PUBLIC_SLATE_TAG_SPECS.flatMap((spec) =>
     Array.from({ length: spec.max - spec.min + 1 }, (_, offset) => {
       const serial = spec.min + offset
       const artwork = BIRMINGHAM_DASHBOARD_ARTWORKS[spec.artworkIndex]
       if (!artwork) throw new Error(`Missing Birmingham artwork at index ${spec.artworkIndex}`)
       return { code: `${spec.prefix}${padSlateSerial(serial)}`, artwork }
     })
-)
+  ),
+  ...SEVEN_DIALS_PUBLIC_TAGS,
+]
 
 function publicSlateTitle(tag: PublicSlateTag) {
   return `${tag.code} · ${tag.artwork.dashboardTitle}`
@@ -172,7 +194,11 @@ export function birminghamGroup(
   const code = birminghamCodeFromLog(log)
   if (view === "admin") {
     if (!code) return null
-    return { title: code, path: `/${code.toLowerCase()}`, url: birminghamLink(log, code) }
+    return {
+      title: code,
+      path: `/${code.toLowerCase()}`,
+      url: sevenDialsPublicUrl(code) ?? birminghamLink(log, code),
+    }
   }
   const slate = code ? publicSlateTagForCode(code) : null
   if (slate) {

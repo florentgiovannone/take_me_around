@@ -141,8 +141,13 @@ describe("Seven Dials analytics & 4-tag slate behavior", () => {
     const groups = buildTrackedArtworkScanGroups(logs, "sevendials")
     expect(groups).toHaveLength(1)
     expect(groups[0].path).toBe("/charles-boon")
+    expect(groups[0].url).toBe("https://seven-dials.netlify.app/charles-boon")
     expect(groups[0].title).toBe("SD001 — Charles Boon (1877–1943)")
     expect(groups[0].scans).toHaveLength(2)
+    expect(entries.map((entry) => entry.link)).toEqual([
+      "https://seven-dials.netlify.app/charles-boon",
+      "https://seven-dials.netlify.app/charles-boon",
+    ])
 
     // Overview: activeTags counts slates (1 active slate with scans), totalTaps = 2
     const overview = buildOverviewAnalytics(logs, "sevendials")

@@ -175,7 +175,7 @@ export function buildActivityVisitDetails(
   } else if (birminghamViewForScope(scope)) {
     const group = birminghamGroup(log, "public")
     details =
-      group?.title === "The Golden Boys" || group?.title === "The Temple of Dendur"
+      group?.url.includes("takemearound.museum")
         ? museum.buildActivityVisitDetails(log)
         : gallery.buildActivityVisitDetails(log)
   } else {
